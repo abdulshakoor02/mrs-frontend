@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Brand colors */
+  --color-primary: #003366;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #6B7B8D;
+  --color-accent: #0056B3;
+  --color-accent-foreground: #ffffff;
+  --color-tertiary: #0093B2;
+  --color-tertiary-foreground: #ffffff;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Semantic colors */
+  --color-success: #00A962;
+  --color-warning: #F5A623;
+  --color-danger: #DC3545;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-neutral: #F4F7F9;
+  --color-on-surface: #1A2332;
+  --color-on-neutral: #6B7B8D;
+
+  /* Borders */
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
+
+  /* Status background tints */
+  --color-success-tint: #E6F9EF;
+  --color-warning-tint: #FFF7E6;
+  --color-accent-tint: #E3F2FD;
+  --color-danger-tint: #FDE8E8;
+
+  /* Status text (darker variants for contrast on tints) */
+  --color-success-text: #0D7A45;
+  --color-warning-text: #8B5E00;
+  --color-danger-text: #A51B2A;
+
+  /* Sidebar hover states */
+  --color-primary-hover: rgba(255, 255, 255, 0.1);
+  --color-primary-active: rgba(255, 255, 255, 0.15);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-neutral);
+  color: var(--color-on-surface);
+  font-family: Inter, Arial, Helvetica, sans-serif;
 }
