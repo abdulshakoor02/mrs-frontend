@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import ErrorBoundary from "@/components/ErrorBoundary";
+import { Menu } from "lucide-react";
 
 export default function DashboardLayout({
   children,
@@ -15,6 +16,7 @@ export default function DashboardLayout({
   const { user, loading } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -34,10 +36,18 @@ export default function DashboardLayout({
     }
   }, [user, pathname, router]);
 
+  // Close sidebar on route change (mobile)
+  useEffect(() => {
+    setSidebarOpen(false);
+  }, [pathname]);
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-neutral">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent" />
+        <div className="relative">
+          <div className="w-12 h-12 rounded-full border-2 border-accent/20 border-t-accent animate-spin" />
+          <div className="absolute inset-0 w-12 h-12 rounded-full border-2 border-transparent border-t-accent/40 animate-spin" style={{ animationDuration: "1.5s" }} />
+        </div>
       </div>
     );
   }
@@ -46,10 +56,27 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-neutral flex">
-      <Sidebar />
-      <div className="flex-1 ml-[260px]">
-        <Topbar />
-        <main className="p-6 max-w-[1440px]">
+      {/* Mobile overlay */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 lg:hidden transition-opacity"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+
+      <div className="flex-1 lg:ml-[260px] transition-all duration-300">
+        <Topbar>
+          <button
+            onClick={() => setSidebarOpen(true)}
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl hover:bg-neutral text-on-surface transition-colors"
+            aria-label="Open menu"
+          >
+            <Menu size={20} />
+          </button>
+        </Topbar>
+        <main className="p-4 md:p-6 lg:p-8 max-w-[1440px]">
           <ErrorBoundary>{children}</ErrorBoundary>
         </main>
       </div>
