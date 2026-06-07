@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { useCallback } from "react";
 import {
   LayoutDashboard,
   Users,
@@ -17,7 +17,6 @@ import {
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import { useState } from "react";
 
 const navItems: Record<string, { label: string; href: string; icon: React.ElementType; perm: string }[]> = {
   super_admin: [
@@ -46,7 +45,6 @@ const navItems: Record<string, { label: string; href: string; icon: React.Elemen
     { label: "Appointments", href: "/dashboard/patient/appointments", icon: Calendar, perm: "appointments:read" },
     { label: "Prescriptions", href: "/dashboard/patient/prescriptions", icon: FileText, perm: "prescriptions:read" },
     { label: "Invoices", href: "/dashboard/patient/invoices", icon: Receipt, perm: "invoices:read" },
-    { label: "Reports", href: "/dashboard/patient/reports", icon: FolderOpen, perm: "reports:read" },
   ],
   receptionist: [
     { label: "Dashboard", href: "/dashboard/doctor", icon: LayoutDashboard, perm: "dashboard:read" },
@@ -59,17 +57,28 @@ const navItems: Record<string, { label: string; href: string; icon: React.Elemen
 interface SidebarProps {
   isOpen?: boolean;
   onClose?: () => void;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
-export default function Sidebar({ isOpen, onClose }: SidebarProps) {
+export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCollapse }: SidebarProps) {
   const { user, logout } = useAuth();
   const pathname = usePathname();
-  const [collapsed, setCollapsed] = useState(false);
+  const router = useRouter();
 
   if (!user) return null;
 
   const items = navItems[user.role] || [];
   const sidebarWidth = collapsed ? "w-[72px]" : "w-[260px]";
+
+  // Stable callback: closes mobile sidebar (if applicable) then navigates
+  const handleNav = useCallback(
+    (href: string) => {
+      onClose?.();
+      router.push(href);
+    },
+    [onClose, router]
+  );
 
   const Logo = () => (
     <div className="h-16 flex items-center justify-between px-5 border-b border-border">
@@ -83,7 +92,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       </div>
       <div className="flex items-center gap-1">
         <button
-          onClick={() => setCollapsed(!collapsed)}
+          onClick={onToggleCollapse}
           className="hidden lg:flex p-1 rounded-md hover:bg-neutral text-on-neutral transition-colors"
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
@@ -98,22 +107,25 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     </div>
   );
 
+  // Navigation items rendered as <button> elements.
+  // Buttons work reliably with both React synthetic onClick AND native DOM click
+  // events (browser_click, keyboard Enter, screen readers, touch).
   const Nav = () => (
     <nav className="flex-1 py-3 px-2.5 space-y-0.5 overflow-y-auto overflow-x-hidden">
       {items.map((item) => {
         const Icon = item.icon;
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
         return (
-          <Link
+          <button
             key={item.href}
-            href={item.href}
-            onClick={onClose}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative ${
+            onClick={() => handleNav(item.href)}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative w-full text-left ${
               active
                 ? "bg-accent-tint text-accent shadow-sm"
                 : "text-sidebar-text hover:bg-sidebar-hover hover:text-on-surface"
             }`}
             title={collapsed ? item.label : undefined}
+            aria-current={active ? "page" : undefined}
           >
             <Icon size={18} className={`flex-shrink-0 ${active ? "text-accent" : "text-on-neutral group-hover:text-on-surface"}`} />
             <span className={`whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
@@ -122,7 +134,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             {active && (
               <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-accent rounded-r-full transition-all duration-300 ${collapsed ? "left-[66px]" : ""}`} />
             )}
-          </Link>
+          </button>
         );
       })}
     </nav>

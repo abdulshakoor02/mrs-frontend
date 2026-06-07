@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Inbox } from "lucide-react";
 
 interface Column<T> {
   key: string;
@@ -15,6 +15,7 @@ interface DataTableProps<T> {
   page: number;
   limit: number;
   onPageChange: (page: number) => void;
+  emptyMessage?: string;
 }
 
 export default function DataTable<T extends Record<string, any>>({
@@ -24,6 +25,7 @@ export default function DataTable<T extends Record<string, any>>({
   page,
   limit,
   onPageChange,
+  emptyMessage = "No records found.",
 }: DataTableProps<T>) {
   const totalPages = Math.ceil(total / limit);
 
@@ -51,6 +53,23 @@ export default function DataTable<T extends Record<string, any>>({
     }
     return pages;
   };
+
+  // Empty state: no records at all
+  if (total === 0) {
+    return (
+      <div className="bg-surface rounded-2xl border border-border/60 shadow-sm shadow-black/[0.02] overflow-hidden">
+        <div className="min-h-[300px] flex flex-col items-center justify-center gap-4 p-8">
+          <div className="w-16 h-16 rounded-2xl bg-neutral flex items-center justify-center">
+            <Inbox size={28} className="text-on-neutral" />
+          </div>
+          <p className="text-sm text-on-neutral font-medium">{emptyMessage}</p>
+        </div>
+      </div>
+    );
+  }
+
+  const start = (page - 1) * limit + 1;
+  const end = Math.min(page * limit, total);
 
   return (
     <div className="bg-surface rounded-2xl border border-border/60 shadow-sm shadow-black/[0.02] overflow-hidden">
@@ -89,7 +108,7 @@ export default function DataTable<T extends Record<string, any>>({
       </div>
       <div className="flex items-center justify-between px-5 py-3.5 border-t border-border/50 bg-neutral/20">
         <span className="text-sm text-on-neutral">
-          Showing <span className="font-semibold text-on-surface">{((page - 1) * limit) + 1}</span> - <span className="font-semibold text-on-surface">{Math.min(page * limit, total)}</span> of <span className="font-semibold text-on-surface">{total}</span>
+          Showing <span className="font-semibold text-on-surface">{start}</span> - <span className="font-semibold text-on-surface">{end}</span> of <span className="font-semibold text-on-surface">{total}</span>
         </span>
         <div className="flex items-center gap-1.5">
           <button

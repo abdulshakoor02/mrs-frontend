@@ -4,7 +4,10 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
 import DataTable from "@/components/DataTable";
 import PageState from "@/components/PageState";
+import Modal from "@/components/Modal";
 import { Invoice } from "@/types";
+import { useAuth } from "@/hooks/useAuth";
+import { Plus } from "lucide-react";
 
 const statusColors: Record<string, string> = {
   unpaid: "bg-warning-tint text-warning-text",
@@ -13,11 +16,28 @@ const statusColors: Record<string, string> = {
 };
 
 export default function InvoicesPage() {
+  const { user } = useAuth();
   const [items, setItems] = useState<Invoice[]>([]);
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [patients, setPatients] = useState<any[]>([]);
+  const [search, setSearch] = useState("");
+
+  const [form, setForm] = useState({
+    patient_id: "",
+    invoice_number: "",
+    items: [{ description: "", quantity: 1, unit_price: 0 }],
+    discount: 0,
+    tax_rate: 0,
+    due_date: "",
+    notes: "",
+  });
 
   const fetchData = async () => {
     setLoading(true);
@@ -25,7 +45,7 @@ export default function InvoicesPage() {
     try {
       const res = await api.get(`/invoices?page=${page}&limit=20`);
       setItems(res.data.data || []);
-      setTotal(res.data.total);
+      setTotal(res.data.total || 0);
     } catch (err: any) {
       setError(err.response?.data?.message || "Failed to load invoices.");
     } finally {
@@ -37,9 +57,99 @@ export default function InvoicesPage() {
     fetchData();
   }, [page]);
 
+  const canAdd = user?.role === "admin" || user?.role === "doctor" || user?.role === "receptionist";
+
+  useEffect(() => {
+    if (isOpen) {
+      api.get("/patients?limit=100").then((res) => setPatients(res.data.data || []));
+    }
+  }, [isOpen]);
+
+  const resetForm = () => {
+    setForm({
+      patient_id: "",
+      invoice_number: "",
+      items: [{ description: "", quantity: 1, unit_price: 0 }],
+      discount: 0,
+      tax_rate: 0,
+      due_date: "",
+      notes: "",
+    });
+    setFormError(null);
+  };
+
+  const addItem = () => {
+    setForm((prev) => ({
+      ...prev,
+      items: [...prev.items, { description: "", quantity: 1, unit_price: 0 }],
+    }));
+  };
+
+  const removeItem = (index: number) => {
+    const items = form.items.filter((_, i) => i !== index);
+    setForm((prev) => ({
+      ...prev,
+      items: items.length ? items : [{ description: "", quantity: 1, unit_price: 0 }],
+    }));
+  };
+
+  const updateItem = (index: number, field: string, value: string | number) => {
+    const items = [...form.items];
+    items[index] = { ...items[index], [field]: value };
+    setForm((prev) => ({ ...prev, items }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.patient_id || form.items.some((item) => !item.description.trim())) {
+      setFormError("Please fill in all required fields.");
+      return;
+    }
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      const payload = {
+        patient_id: form.patient_id,
+        items: form.items.map((item) => ({
+          description: item.description,
+          quantity: Number(item.quantity) || 1,
+          unit_price: Number(item.unit_price) || 0,
+        })),
+        discount: Number(form.discount) || 0,
+        tax_rate: Number(form.tax_rate) || 0,
+        due_date: form.due_date || undefined,
+        notes: form.notes || undefined,
+      };
+      await api.post("/invoices", payload);
+      setIsOpen(false);
+      resetForm();
+      fetchData();
+    } catch (err: any) {
+      setFormError(err.response?.data?.message || "Failed to create invoice.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div>
-      <h1 className="text-xl md:text-2xl font-bold text-primary mb-6">Invoices</h1>
+      {/* Page header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Invoices</h1>
+          <p className="text-sm text-on-neutral mt-1">Manage billing and payments</p>
+        </div>
+        {canAdd && (
+          <button
+            onClick={() => setIsOpen(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white rounded-xl text-sm font-semibold hover:bg-primary transition-all duration-200 shadow-sm shadow-accent/20 hover:shadow-md hover:shadow-accent/30 hover:-translate-y-0.5"
+          >
+            <Plus size={18} />
+            Add Invoice
+          </button>
+        )}
+      </div>
+
       <PageState loading={loading} error={error} onRetry={fetchData}>
         <DataTable
           columns={[
@@ -58,7 +168,7 @@ export default function InvoicesPage() {
               key: "status",
               header: "Status",
               render: (row) => (
-                <span className={`px-2 py-1 rounded-full text-xs font-medium ${statusColors[row.status] || "bg-gray-100"}`}>
+                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${statusColors[row.status] || "bg-gray-100 text-gray-700"}`}>
                   {row.status}
                 </span>
               ),
@@ -66,7 +176,7 @@ export default function InvoicesPage() {
             {
               key: "due_date",
               header: "Due Date",
-              render: (row) => row.due_date ? new Date(row.due_date).toLocaleDateString() : "-",
+              render: (row) => (row.due_date ? new Date(row.due_date).toLocaleDateString() : "-"),
             },
           ]}
           data={items}
@@ -76,6 +186,162 @@ export default function InvoicesPage() {
           onPageChange={setPage}
         />
       </PageState>
+
+      <Modal isOpen={isOpen} onClose={() => { setIsOpen(false); resetForm(); }} title="Add Invoice" maxWidth="max-w-2xl">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          {formError && (
+            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">
+              {formError}
+            </div>
+          )}
+
+          <div>
+            <label className="block text-sm font-semibold text-on-surface mb-1.5">
+              Patient <span className="text-danger">*</span>
+            </label>
+            <select
+              name="patient_id"
+              value={form.patient_id}
+              onChange={(e) => setForm((prev) => ({ ...prev, patient_id: e.target.value }))}
+              required
+              className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+            >
+              <option value="">Select patient</option>
+              {patients.map((p) => (
+                <option key={p.user_id} value={p.user_id}>
+                  {p.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-on-surface mb-1.5">Invoice Items</label>
+            <div className="space-y-3">
+              {form.items.map((item, idx) => (
+                <div key={idx} className="grid grid-cols-12 gap-2 items-end">
+                  <div className="col-span-4">
+                    <input
+                      placeholder="Description"
+                      value={item.description}
+                      onChange={(e) => updateItem(idx, "description", e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                      required
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <input
+                      type="number"
+                      placeholder="Qty"
+                      value={item.quantity}
+                      onChange={(e) => updateItem(idx, "quantity", parseInt(e.target.value) || 1)}
+                      min="1"
+                      className="w-full px-3 py-2 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                      required
+                    />
+                  </div>
+                  <div className="col-span-3">
+                    <input
+                      type="number"
+                      placeholder="Price"
+                      value={item.unit_price}
+                      onChange={(e) => updateItem(idx, "unit_price", parseFloat(e.target.value) || 0)}
+                      min="0"
+                      step="0.01"
+                      className="w-full px-3 py-2 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+                      required
+                    />
+                  </div>
+                  <div className="col-span-2">
+                    <span className="text-sm font-semibold text-on-surface">
+                      ${(item.unit_price * (Number(item.quantity) || 1)).toFixed(2)}
+                    </span>
+                  </div>
+                  <div className="col-span-1">
+                    <button
+                      type="button"
+                      onClick={() => removeItem(idx)}
+                      className="p-2 text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+                      title="Remove item"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={addItem}
+              className="mt-2 text-sm text-accent hover:text-primary font-semibold hover:underline"
+            >
+              + Add Item
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">Discount</label>
+              <input
+                type="number"
+                value={form.discount}
+                onChange={(e) => setForm((prev) => ({ ...prev, discount: parseFloat(e.target.value) || 0 }))}
+                min="0"
+                step="0.01"
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">Tax Rate (%)</label>
+              <input
+                type="number"
+                value={form.tax_rate}
+                onChange={(e) => setForm((prev) => ({ ...prev, tax_rate: parseFloat(e.target.value) || 0 }))}
+                min="0"
+                step="0.1"
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">Due Date</label>
+              <input
+                type="date"
+                value={form.due_date}
+                onChange={(e) => setForm((prev) => ({ ...prev, due_date: e.target.value }))}
+                className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-on-surface mb-1.5">Notes</label>
+            <textarea
+              value={form.notes}
+              onChange={(e) => setForm((prev) => ({ ...prev, notes: e.target.value }))}
+              className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none"
+              rows={3}
+              placeholder="Additional notes..."
+            />
+          </div>
+
+          <div className="flex justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => { setIsOpen(false); resetForm(); }}
+              className="px-5 py-2.5 rounded-xl border border-border text-sm font-semibold text-on-surface hover:bg-neutral transition-all"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={submitting}
+              className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-primary transition-all disabled:opacity-50 shadow-sm shadow-accent/20"
+            >
+              {submitting ? "Creating..." : "Create Invoice"}
+            </button>
+          </div>
+        </form>
+      </Modal>
     </div>
   );
 }

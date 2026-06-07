@@ -17,6 +17,7 @@ export default function DashboardLayout({
   const router = useRouter();
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   useEffect(() => {
     if (!loading && !user) {
@@ -32,6 +33,10 @@ export default function DashboardLayout({
     } else if (role === "patient" && !pathname.startsWith("/dashboard/patient")) {
       router.push("/dashboard/patient");
     } else if ((role === "doctor" || role === "admin" || role === "receptionist") && !pathname.startsWith("/dashboard/doctor")) {
+      router.push("/dashboard/doctor");
+    }
+    // Protect super-admin routes from non-super-admin roles
+    if (role !== "super_admin" && pathname.startsWith("/dashboard/super-admin")) {
       router.push("/dashboard/doctor");
     }
   }, [user, pathname, router]);
@@ -64,9 +69,14 @@ export default function DashboardLayout({
         />
       )}
 
-      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <Sidebar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
+      />
 
-      <div className="flex-1 lg:ml-[260px] transition-all duration-300">
+      <div className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? "lg:ml-[72px]" : "lg:ml-[260px]"}`}>
         <Topbar>
           <button
             onClick={() => setSidebarOpen(true)}
