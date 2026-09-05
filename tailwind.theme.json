@@ -2,111 +2,50 @@
   "theme": {
     "extend": {
       "colors": {
-        "primary": "#003366",
-        "secondary": "#6b7b8d",
-        "tertiary": "#0093b2",
-        "accent": "#007bff",
-        "success": "#00a962",
-        "warning": "#f5a623",
-        "danger": "#dc3545",
-        "neutral": "#f4f7f9",
-        "surface": "#ffffff",
+        "primary": "#0D6B5D",
+        "secondary": "#5B6B7A",
+        "tertiary": "#3B82A4",
+        "accent": "#0F8B6D",
+        "success": "#0B9E6B",
+        "warning": "#C27A14",
+        "danger": "#C44040",
+        "neutral": "#F3F2EE",
+        "surface": "#FAFAF8",
         "on-primary": "#ffffff",
         "on-tertiary": "#ffffff",
         "on-accent": "#ffffff",
-        "on-surface": "#1a2332",
-        "on-neutral": "#6b7b8d",
-        "border": "#e2e8f0",
-        "border-light": "#f1f5f9"
+        "on-surface": "#1B2A26",
+        "on-neutral": "#5B6B7A",
+        "border": "#DAD8D3",
+        "border-light": "#EAE8E3"
       },
       "fontFamily": {
-        "h1": [
-          "Inter"
-        ],
-        "h2": [
-          "Inter"
-        ],
-        "h3": [
-          "Inter"
-        ],
-        "body-lg": [
-          "Inter"
-        ],
-        "body-md": [
-          "Inter"
-        ],
-        "body-sm": [
-          "Inter"
-        ],
-        "label": [
-          "Inter"
-        ],
-        "label-caps": [
-          "Inter"
-        ],
-        "stat": [
-          "Inter"
-        ]
+        "h1": ["Inter"],
+        "h2": ["Inter"],
+        "h3": ["Inter"],
+        "body-lg": ["Inter"],
+        "body-md": ["Inter"],
+        "body-sm": ["Inter"],
+        "label": ["Inter"],
+        "label-caps": ["Inter"],
+        "stat": ["Inter"]
       },
       "fontSize": {
-        "h1": [
-          "2rem",
-          {
-            "letterSpacing": "-0.025em",
-            "fontWeight": "700"
-          }
-        ],
-        "h2": [
-          "1.5rem",
-          {
-            "letterSpacing": "-0.02em",
-            "fontWeight": "600"
-          }
-        ],
-        "h3": [
-          "1.25rem",
-          {
-            "fontWeight": "600"
-          }
-        ],
-        "body-lg": [
-          "1.125rem",
-          {}
-        ],
-        "body-md": [
-          "1rem",
-          {}
-        ],
-        "body-sm": [
-          "0.875rem",
-          {}
-        ],
-        "label": [
-          "0.75rem",
-          {
-            "fontWeight": "500"
-          }
-        ],
-        "label-caps": [
-          "0.6875rem",
-          {
-            "letterSpacing": "0.08em",
-            "fontWeight": "600"
-          }
-        ],
-        "stat": [
-          "2rem",
-          {
-            "letterSpacing": "-0.02em",
-            "fontWeight": "700"
-          }
-        ]
+        "h1": ["1.875rem", { "letterSpacing": "-0.03em", "fontWeight": "650" }],
+        "h2": ["1.375rem", { "letterSpacing": "-0.02em", "fontWeight": "600" }],
+        "h3": ["1.125rem", { "fontWeight": "600" }],
+        "body-lg": ["1.0625rem", {}],
+        "body-md": ["0.9375rem", {}],
+        "body-sm": ["0.8125rem", {}],
+        "label": ["0.6875rem", { "fontWeight": "500" }],
+        "label-caps": ["0.625rem", { "letterSpacing": "0.1em", "fontWeight": "600" }],
+        "stat": ["2.125rem", { "letterSpacing": "-0.03em", "fontWeight": "650" }]
       },
       "borderRadius": {
-        "sm": "6px",
-        "md": "10px",
-        "lg": "16px",
-        "xl": "24px",
+        "sm": "4px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px",
         "full": "9999px"
       },
       "spacing": {
@@ -114,7 +53,7 @@
         "sm": "8px",
         "md": "16px",
         "lg": "24px",
-        "xl": "32px",
+        "xl": "36px",
         "xxl": "48px"
       }
     }

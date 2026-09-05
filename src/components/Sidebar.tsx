@@ -69,9 +69,8 @@ export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCo
   if (!user) return null;
 
   const items = navItems[user.role] || [];
-  const sidebarWidth = collapsed ? "w-[72px]" : "w-[260px]";
+  const sidebarWidth = collapsed ? "w-[68px]" : "w-[248px]";
 
-  // Stable callback: closes mobile sidebar (if applicable) then navigates
   const handleNav = useCallback(
     (href: string) => {
       onClose?.();
@@ -81,37 +80,34 @@ export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCo
   );
 
   const Logo = () => (
-    <div className="h-16 flex items-center justify-between px-5 border-b border-border">
+    <div className="h-14 flex items-center justify-between px-4 border-b border-border">
       <div className="flex items-center gap-2.5 overflow-hidden">
-        <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-          <HeartPulse className="w-5 h-5 text-accent" />
+        <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center flex-shrink-0">
+          <HeartPulse className="w-4 h-4 text-white" />
         </div>
-        <span className={`text-lg font-bold text-on-surface tracking-tight whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
+        <span className={`text-base font-semibold text-on-surface tracking-tight whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
           MRS
         </span>
       </div>
       <div className="flex items-center gap-1">
         <button
           onClick={onToggleCollapse}
-          className="hidden lg:flex p-1 rounded-md hover:bg-neutral text-on-neutral transition-colors"
+          className="hidden lg:flex p-1.5 rounded-md hover:bg-sidebar-hover text-on-neutral transition-colors"
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
-          {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={14} />}
+          {collapsed ? <ChevronRight size={13} /> : <ChevronLeft size={13} />}
         </button>
         {onClose && (
-          <button onClick={onClose} className="lg:hidden p-1 rounded-md hover:bg-neutral text-on-neutral">
-            <X size={18} />
+          <button onClick={onClose} className="lg:hidden p-1.5 rounded-md hover:bg-sidebar-hover text-on-neutral">
+            <X size={16} />
           </button>
         )}
       </div>
     </div>
   );
 
-  // Navigation items rendered as <button> elements.
-  // Buttons work reliably with both React synthetic onClick AND native DOM click
-  // events (browser_click, keyboard Enter, screen readers, touch).
   const Nav = () => (
-    <nav className="flex-1 py-3 px-2.5 space-y-0.5 overflow-y-auto overflow-x-hidden">
+    <nav className="flex-1 py-3 px-3 space-y-0.5 overflow-y-auto overflow-x-hidden">
       {items.map((item) => {
         const Icon = item.icon;
         const active = pathname === item.href || pathname.startsWith(item.href + "/");
@@ -119,20 +115,20 @@ export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCo
           <button
             key={item.href}
             onClick={() => handleNav(item.href)}
-            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 group relative w-full text-left ${
+            className={`flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-all duration-150 group relative w-full text-left ${
               active
-                ? "bg-accent-tint text-accent shadow-sm"
+                ? "bg-sidebar-active text-sidebar-active-text"
                 : "text-sidebar-text hover:bg-sidebar-hover hover:text-on-surface"
             }`}
             title={collapsed ? item.label : undefined}
             aria-current={active ? "page" : undefined}
           >
-            <Icon size={18} className={`flex-shrink-0 ${active ? "text-accent" : "text-on-neutral group-hover:text-on-surface"}`} />
+            <Icon size={16} className={`flex-shrink-0 ${active ? "text-sidebar-active-text" : "text-on-neutral group-hover:text-on-surface"}`} />
             <span className={`whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
               {item.label}
             </span>
             {active && (
-              <span className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 bg-accent rounded-r-full transition-all duration-300 ${collapsed ? "left-[66px]" : ""}`} />
+              <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-primary rounded-r-full" />
             )}
           </button>
         );
@@ -142,22 +138,21 @@ export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCo
 
   const Footer = () => (
     <div className="p-3 border-t border-border">
-      {/* User mini profile */}
-      <div className={`flex items-center gap-3 px-2 py-2 mb-2 rounded-xl hover:bg-neutral transition-colors ${collapsed ? "justify-center" : ""}`}>
-        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-accent to-tertiary flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+      <div className={`flex items-center gap-3 px-2 py-2 mb-2 rounded-md hover:bg-sidebar-hover transition-colors ${collapsed ? "justify-center" : ""}`}>
+        <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center text-white text-xs font-semibold flex-shrink-0">
           {user.name?.charAt(0)?.toUpperCase() || "U"}
         </div>
         <div className={`overflow-hidden transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
-          <p className="text-sm font-semibold text-on-surface truncate">{user.name}</p>
+          <p className="text-sm font-medium text-on-surface truncate">{user.name}</p>
           <p className="text-xs text-on-neutral capitalize">{user.role.replace("_", " ")}</p>
         </div>
       </div>
       <button
         onClick={logout}
-        className={`flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-danger/70 hover:text-danger hover:bg-danger-tint rounded-xl transition-all duration-200 w-full ${collapsed ? "justify-center" : ""}`}
+        className={`flex items-center gap-3 px-3 py-2 text-sm font-medium text-on-neutral hover:text-danger hover:bg-danger-tint rounded-md transition-all duration-150 w-full ${collapsed ? "justify-center" : ""}`}
         title={collapsed ? "Logout" : undefined}
       >
-        <LogOut size={18} />
+        <LogOut size={16} />
         <span className={`whitespace-nowrap transition-all duration-300 ${collapsed ? "opacity-0 w-0" : "opacity-100"}`}>
           Logout
         </span>
@@ -175,7 +170,7 @@ export default function Sidebar({ isOpen, onClose, collapsed = false, onToggleCo
 
   const MobileSidebar = () => (
     <aside
-      className={`lg:hidden fixed inset-y-0 left-0 w-[260px] bg-sidebar-bg border-r border-border flex-col z-50 transform transition-transform duration-300 ease-out ${
+      className={`lg:hidden fixed inset-y-0 left-0 w-[248px] bg-sidebar-bg border-r border-border flex-col z-50 transform transition-transform duration-300 ease-out ${
         isOpen ? "translate-x-0" : "-translate-x-full"
       }`}
     >

@@ -54,15 +54,14 @@ export default function DataTable<T extends Record<string, any>>({
     return pages;
   };
 
-  // Empty state: no records at all
   if (total === 0) {
     return (
-      <div className="bg-surface rounded-2xl border border-border/60 shadow-sm shadow-black/[0.02] overflow-hidden">
-        <div className="min-h-[300px] flex flex-col items-center justify-center gap-4 p-8">
-          <div className="w-16 h-16 rounded-2xl bg-neutral flex items-center justify-center">
-            <Inbox size={28} className="text-on-neutral" />
+      <div className="bg-surface rounded-lg border border-border overflow-hidden">
+        <div className="min-h-[280px] flex flex-col items-center justify-center gap-4 p-8">
+          <div className="w-14 h-14 rounded-lg bg-neutral flex items-center justify-center">
+            <Inbox size={24} className="text-on-neutral" />
           </div>
-          <p className="text-sm text-on-neutral font-medium">{emptyMessage}</p>
+          <p className="text-sm text-on-neutral">{emptyMessage}</p>
         </div>
       </div>
     );
@@ -72,15 +71,15 @@ export default function DataTable<T extends Record<string, any>>({
   const end = Math.min(page * limit, total);
 
   return (
-    <div className="bg-surface rounded-2xl border border-border/60 shadow-sm shadow-black/[0.02] overflow-hidden">
+    <div className="bg-surface rounded-lg border border-border overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="bg-neutral/50 border-b border-border">
+            <tr className="bg-neutral/60 border-b border-border">
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className="px-5 py-3.5 text-left text-xs font-bold uppercase tracking-wider text-on-neutral"
+                  className="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-on-neutral"
                 >
                   {col.header}
                 </th>
@@ -91,12 +90,12 @@ export default function DataTable<T extends Record<string, any>>({
             {data.map((row, i) => (
               <tr
                 key={row.id ?? i}
-                className="border-b border-border/50 last:border-b-0 hover:bg-accent-tint/30 transition-colors duration-150 group"
+                className="border-b border-border/60 last:border-b-0 hover:bg-accent-tint/20 transition-colors duration-150"
               >
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className="px-5 py-3.5 text-sm text-on-surface group-hover:text-accent transition-colors duration-150"
+                    className="px-5 py-3 text-sm text-on-surface"
                   >
                     {col.render ? col.render(row) : row[col.key]}
                   </td>
@@ -106,33 +105,33 @@ export default function DataTable<T extends Record<string, any>>({
           </tbody>
         </table>
       </div>
-      <div className="flex items-center justify-between px-5 py-3.5 border-t border-border/50 bg-neutral/20">
+      <div className="flex items-center justify-between px-5 py-3 border-t border-border">
         <span className="text-sm text-on-neutral">
-          Showing <span className="font-semibold text-on-surface">{start}</span> - <span className="font-semibold text-on-surface">{end}</span> of <span className="font-semibold text-on-surface">{total}</span>
+          Showing <span className="font-medium text-on-surface">{start}</span> - <span className="font-medium text-on-surface">{end}</span> of <span className="font-medium text-on-surface">{total}</span>
         </span>
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             onClick={() => onPageChange(1)}
             disabled={page <= 1}
-            className="p-2 rounded-lg hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
+            className="p-1.5 rounded-md hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
           >
-            <ChevronsLeft size={16} />
+            <ChevronsLeft size={14} />
           </button>
           <button
             onClick={() => onPageChange(page - 1)}
             disabled={page <= 1}
-            className="p-2 rounded-lg hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
+            className="p-1.5 rounded-md hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
           >
-            <ChevronLeft size={16} />
+            <ChevronLeft size={14} />
           </button>
           {getPageNumbers().map((p, i) => (
             <button
               key={i}
               onClick={() => typeof p === "number" && onPageChange(p)}
               disabled={p === "..."}
-              className={`min-w-[32px] h-8 px-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+              className={`min-w-[28px] h-7 px-2 rounded-md text-xs font-medium transition-colors ${
                 p === page
-                  ? "bg-accent text-white shadow-sm shadow-accent/30"
+                  ? "bg-primary text-white"
                   : p === "..."
                   ? "text-on-neutral cursor-default"
                   : "text-on-neutral hover:bg-neutral hover:text-on-surface"
@@ -144,16 +143,16 @@ export default function DataTable<T extends Record<string, any>>({
           <button
             onClick={() => onPageChange(page + 1)}
             disabled={page >= totalPages}
-            className="p-2 rounded-lg hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
+            className="p-1.5 rounded-md hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
           >
-            <ChevronRight size={16} />
+            <ChevronRight size={14} />
           </button>
           <button
             onClick={() => onPageChange(totalPages)}
             disabled={page >= totalPages}
-            className="p-2 rounded-lg hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
+            className="p-1.5 rounded-md hover:bg-neutral disabled:opacity-30 disabled:hover:bg-transparent text-on-neutral hover:text-on-surface transition-colors"
           >
-            <ChevronsRight size={16} />
+            <ChevronsRight size={14} />
           </button>
         </div>
       </div>

@@ -21,27 +21,24 @@ export default function PageState({
 }: PageStateProps) {
   if (loading) {
     return (
-      <div className="min-h-[400px] flex flex-col items-center justify-center gap-4">
-        <div className="relative">
-          <div className="w-12 h-12 rounded-full border-2 border-accent/20 border-t-accent animate-spin" />
-          <div className="absolute inset-0 w-12 h-12 rounded-full border-2 border-transparent border-t-accent/40 animate-spin" style={{ animationDuration: "1.5s" }} />
-        </div>
-        <p className="text-sm text-on-neutral font-medium">Loading data...</p>
+      <div className="min-h-[360px] flex flex-col items-center justify-center gap-4">
+        <Loader2 size={28} className="text-primary animate-spin" />
+        <p className="text-sm text-on-neutral">Loading data...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-[400px] flex flex-col items-center justify-center gap-4 p-8">
-        <div className="w-16 h-16 rounded-2xl bg-danger-tint flex items-center justify-center shadow-sm">
-          <AlertCircle size={28} className="text-danger" />
+      <div className="min-h-[360px] flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-14 h-14 rounded-lg bg-danger-tint flex items-center justify-center">
+          <AlertCircle size={24} className="text-danger" />
         </div>
-        <p className="text-sm text-on-neutral text-center max-w-md leading-relaxed">{error}</p>
+        <p className="text-sm text-on-neutral text-center max-w-md">{error}</p>
         {onRetry && (
           <button
             onClick={onRetry}
-            className="px-5 py-2.5 bg-accent text-white rounded-xl hover:bg-primary transition-all duration-200 text-sm font-semibold shadow-sm shadow-accent/20 hover:shadow-md hover:shadow-accent/30 hover:-translate-y-0.5"
+            className="px-5 py-2.5 bg-primary text-white rounded-md hover:bg-[#0A5A4E] transition-colors text-sm font-medium"
           >
             Try Again
           </button>
@@ -52,11 +49,11 @@ export default function PageState({
 
   if (empty) {
     return (
-      <div className="min-h-[300px] flex flex-col items-center justify-center gap-4 p-8">
-        <div className="w-16 h-16 rounded-2xl bg-neutral flex items-center justify-center">
-          <Inbox size={28} className="text-on-neutral" />
+      <div className="min-h-[280px] flex flex-col items-center justify-center gap-4 p-8">
+        <div className="w-14 h-14 rounded-lg bg-neutral flex items-center justify-center">
+          <Inbox size={24} className="text-on-neutral" />
         </div>
-        <p className="text-sm text-on-neutral font-medium">{emptyMessage}</p>
+        <p className="text-sm text-on-neutral">{emptyMessage}</p>
       </div>
     );
   }

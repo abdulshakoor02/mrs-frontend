@@ -25,18 +25,15 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Focus input when opened
   useEffect(() => {
     if (isOpen) {
       setQuery("");
       setResults({ patients: [], doctors: [], appointments: [] });
       setError("");
-      // Small delay to let the modal render before focusing
       setTimeout(() => inputRef.current?.focus(), 50);
     }
   }, [isOpen]);
 
-  // Close on Escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -51,7 +48,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     };
   }, [isOpen, onClose]);
 
-  // Debounced search
   useEffect(() => {
     if (!query.trim()) {
       setResults({ patients: [], doctors: [], appointments: [] });
@@ -100,18 +96,17 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-start justify-center pt-[15vh] bg-black/50 p-4"
+      className="fixed inset-0 z-[9999] flex items-start justify-center pt-[15vh] bg-black/40 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-xl max-h-[70vh] flex flex-col overflow-hidden">
-        {/* Search input */}
-        <div className="flex items-center gap-3 px-4 py-3 border-b border-[#E2E8F0]">
+      <div className="bg-surface rounded-lg border border-border shadow-lg w-full max-w-xl max-h-[70vh] flex flex-col overflow-hidden">
+        <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
           {loading ? (
-            <Loader2 size={20} className="text-[#6B7B8D] animate-spin flex-shrink-0" />
+            <Loader2 size={18} className="text-on-neutral animate-spin flex-shrink-0" />
           ) : (
-            <Search size={20} className="text-[#6B7B8D] flex-shrink-0" />
+            <Search size={18} className="text-on-neutral flex-shrink-0" />
           )}
           <input
             ref={inputRef}
@@ -119,107 +114,103 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search patients, doctors, appointments..."
-            className="flex-1 bg-transparent text-sm text-[#0F172A] placeholder:text-[#6B7B8D] outline-none"
+            className="flex-1 bg-transparent text-sm text-on-surface placeholder:text-on-neutral outline-none"
           />
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg hover:bg-[#F1F5F9] text-[#6B7B8D] flex-shrink-0"
+            className="p-1.5 rounded-md hover:bg-neutral text-on-neutral flex-shrink-0 transition-colors"
             aria-label="Close search"
           >
-            <X size={18} />
+            <X size={16} />
           </button>
         </div>
 
-        {/* Results */}
         <div className="overflow-y-auto flex-1">
           {error && (
-            <p className="text-sm text-[#DC3545] px-4 py-3">{error}</p>
+            <p className="text-sm text-danger px-4 py-3">{error}</p>
           )}
 
           {!query.trim() && (
-            <div className="px-4 py-8 text-center text-sm text-[#6B7B8D]">
-              <Search size={32} className="mx-auto mb-3 opacity-30" />
+            <div className="px-4 py-8 text-center text-sm text-on-neutral">
+              <Search size={28} className="mx-auto mb-3 opacity-20" />
               <p>Start typing to search across patients, doctors, and appointments</p>
             </div>
           )}
 
           {query.trim() && !loading && !hasResults && !error && (
-            <div className="px-4 py-8 text-center text-sm text-[#6B7B8D]">
+            <div className="px-4 py-8 text-center text-sm text-on-neutral">
               <p>No results found for &quot;{query}&quot;</p>
             </div>
           )}
 
           {hasResults && (
-            <div className="py-2">
-              {/* Patients */}
+            <div className="py-1">
               {results.patients.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#6B7B8D]">
-                    <User size={14} />
+                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-neutral">
+                    <User size={12} />
                     <span>Patients</span>
                   </div>
                   {results.patients.map((p) => (
                     <button
                       key={p.id}
                       onClick={() => handleResultClick(`/dashboard/doctor/patients`)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-[#F1F5F9] flex items-center justify-between transition-colors"
+                      className="w-full text-left px-4 py-2.5 hover:bg-neutral flex items-center justify-between transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#0F172A]">{p.name}</p>
-                        <p className="text-xs text-[#6B7B8D]">{p.email}</p>
+                        <p className="text-sm font-medium text-on-surface">{p.name}</p>
+                        <p className="text-xs text-on-neutral">{p.email}</p>
                       </div>
-                      <span className="text-xs text-accent font-medium">View</span>
+                      <span className="text-xs text-primary font-medium">View</span>
                     </button>
                   ))}
                 </div>
               )}
 
-              {/* Doctors */}
               {results.doctors.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#6B7B8D] border-t border-[#E2E8F0]">
-                    <Stethoscope size={14} />
+                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-neutral border-t border-border">
+                    <Stethoscope size={12} />
                     <span>Doctors</span>
                   </div>
                   {results.doctors.map((d) => (
                     <button
                       key={d.id}
                       onClick={() => handleResultClick(`/dashboard/doctor/doctors`)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-[#F1F5F9] flex items-center justify-between transition-colors"
+                      className="w-full text-left px-4 py-2.5 hover:bg-neutral flex items-center justify-between transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#0F172A]">{d.name || "Unnamed Doctor"}</p>
-                        <p className="text-xs text-[#6B7B8D]">{d.specialization || "General"}</p>
+                        <p className="text-sm font-medium text-on-surface">{d.name || "Unnamed Doctor"}</p>
+                        <p className="text-xs text-on-neutral">{d.specialization || "General"}</p>
                       </div>
-                      <span className="text-xs text-accent font-medium">View</span>
+                      <span className="text-xs text-primary font-medium">View</span>
                     </button>
                   ))}
                 </div>
               )}
 
-              {/* Appointments */}
               {results.appointments.length > 0 && (
                 <div>
-                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#6B7B8D] border-t border-[#E2E8F0]">
-                    <Calendar size={14} />
+                  <div className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-on-neutral border-t border-border">
+                    <Calendar size={12} />
                     <span>Appointments</span>
                   </div>
                   {results.appointments.map((a) => (
                     <button
                       key={a.id}
                       onClick={() => handleResultClick(`/dashboard/doctor/appointments`)}
-                      className="w-full text-left px-4 py-2.5 hover:bg-[#F1F5F9] flex items-center justify-between transition-colors"
+                      className="w-full text-left px-4 py-2.5 hover:bg-neutral flex items-center justify-between transition-colors"
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#0F172A]">
+                        <p className="text-sm font-medium text-on-surface">
                           {a.reason || "Appointment"}
                         </p>
-                        <p className="text-xs text-[#6B7B8D]">
+                        <p className="text-xs text-on-neutral">
                           {new Date(a.date).toLocaleDateString()} — {a.time_slot?.start} —{" "}
                           <span className="capitalize">{a.status}</span>
                         </p>
                       </div>
-                      <span className="text-xs text-accent font-medium">View</span>
+                      <span className="text-xs text-primary font-medium">View</span>
                     </button>
                   ))}
                 </div>
@@ -228,9 +219,8 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
           )}
         </div>
 
-        {/* Footer hint */}
-        <div className="px-4 py-2 border-t border-[#E2E8F0] text-[10px] text-[#6B7B8D] flex items-center justify-center gap-4">
-          <span>Press <kbd className="px-1 py-0.5 bg-[#F1F5F9] rounded text-[#475569] font-mono">Esc</kbd> to close</span>
+        <div className="px-4 py-2 border-t border-border text-[10px] text-on-neutral flex items-center justify-center gap-4">
+          <span>Press <kbd className="px-1 py-0.5 bg-neutral rounded text-on-surface font-mono text-[10px]">Esc</kbd> to close</span>
         </div>
       </div>
     </div>

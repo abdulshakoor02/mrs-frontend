@@ -35,13 +35,11 @@ export default function DashboardLayout({
     } else if ((role === "doctor" || role === "admin" || role === "receptionist") && !pathname.startsWith("/dashboard/doctor")) {
       router.push("/dashboard/doctor");
     }
-    // Protect super-admin routes from non-super-admin roles
     if (role !== "super_admin" && pathname.startsWith("/dashboard/super-admin")) {
       router.push("/dashboard/doctor");
     }
   }, [user, pathname, router]);
 
-  // Close sidebar on route change (mobile)
   useEffect(() => {
     setSidebarOpen(false);
   }, [pathname]);
@@ -49,10 +47,7 @@ export default function DashboardLayout({
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-neutral">
-        <div className="relative">
-          <div className="w-12 h-12 rounded-full border-2 border-accent/20 border-t-accent animate-spin" />
-          <div className="absolute inset-0 w-12 h-12 rounded-full border-2 border-transparent border-t-accent/40 animate-spin" style={{ animationDuration: "1.5s" }} />
-        </div>
+        <div className="w-10 h-10 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
       </div>
     );
   }
@@ -61,10 +56,9 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-neutral flex">
-      {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm z-40 lg:hidden transition-opacity"
+          className="fixed inset-0 bg-black/30 z-40 lg:hidden transition-opacity"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -76,14 +70,14 @@ export default function DashboardLayout({
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
       />
 
-      <div className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? "lg:ml-[72px]" : "lg:ml-[260px]"}`}>
+      <div className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? "lg:ml-[68px]" : "lg:ml-[248px]"}`}>
         <Topbar>
           <button
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-xl hover:bg-neutral text-on-surface transition-colors"
+            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-md hover:bg-neutral text-on-surface transition-colors"
             aria-label="Open menu"
           >
-            <Menu size={20} />
+            <Menu size={18} />
           </button>
         </Topbar>
         <main className="p-4 md:p-6 lg:p-8 max-w-[1440px]">

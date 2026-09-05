@@ -37,9 +37,8 @@ export default function DoctorDashboard() {
 
   return (
     <div>
-      {/* Page header */}
       <div className="mb-8">
-        <h1 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Dashboard</h1>
+        <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Dashboard</h1>
         <p className="text-sm text-on-neutral mt-1">Overview of your medical practice</p>
       </div>
 

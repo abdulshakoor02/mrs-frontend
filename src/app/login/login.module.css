@@ -1,43 +1,22 @@
-/* ─── Animated gradient background ─── */
-@keyframes gradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+/* ─── Subtle ambient background ─── */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(8px, -12px) rotate(1deg); }
+  66% { transform: translate(-4px, 8px) rotate(-0.5deg); }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  33% { transform: translateY(-12px) rotate(2deg); }
-  66% { transform: translateY(6px) rotate(-1deg); }
-}
-
-@keyframes floatSlow {
-  0%, 100% { transform: translateY(0px) translateX(0px); }
-  50% { transform: translateY(-20px) translateX(10px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.05); }
-}
-
-@keyframes pulseRing {
-  0% { transform: scale(0.8); opacity: 0.6; }
-  100% { transform: scale(2.2); opacity: 0; }
-}
-
-@keyframes heartbeat {
-  0%, 100% { stroke-dashoffset: 200; }
-  50% { stroke-dashoffset: 0; }
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.85; }
 }
 
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-30px); }
+  from { opacity: 0; transform: translateX(-24px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes slideInUp {
-  from { opacity: 0; transform: translateY(20px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -58,13 +37,9 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes drawLine {
-  to { stroke-dashoffset: 0; }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
 
 /* ─── Background container ─── */
@@ -72,53 +47,43 @@
   position: relative;
   min-height: 100vh;
   display: flex;
-  background: linear-gradient(135deg, #001a33 0%, #003366 25%, #004080 50%, #005a8c 75%, #0077a3 100%);
-  background-size: 400% 400%;
-  animation: gradientShift 15s ease infinite;
+  background: #F3F2EE;
   overflow: hidden;
 }
 
-/* ─── Floating orbs ─── */
+/* ─── Ambient blobs ─── */
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  filter: blur(120px);
   pointer-events: none;
 }
 
 .orb1 {
-  width: 500px;
-  height: 500px;
-  background: rgba(0, 147, 178, 0.25);
-  top: -10%;
-  left: -5%;
-  animation: floatSlow 12s ease-in-out infinite;
+  width: 640px;
+  height: 640px;
+  background: rgba(13, 107, 93, 0.08);
+  top: -15%;
+  left: -8%;
+  animation: drift 18s ease-in-out infinite;
 }
 
 .orb2 {
-  width: 400px;
-  height: 400px;
-  background: rgba(0, 86, 179, 0.2);
-  bottom: -10%;
-  right: -5%;
-  animation: floatSlow 14s ease-in-out infinite reverse;
+  width: 500px;
+  height: 500px;
+  background: rgba(59, 130, 164, 0.06);
+  bottom: -12%;
+  right: -6%;
+  animation: drift 20s ease-in-out infinite reverse;
 }
 
 .orb3 {
-  width: 300px;
-  height: 300px;
-  background: rgba(0, 169, 98, 0.15);
-  top: 40%;
-  left: 30%;
-  animation: floatSlow 10s ease-in-out infinite 2s;
-}
-
-/* ─── Floating medical particles ─── */
-.particle {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.15;
-  color: rgba(255, 255, 255, 0.6);
+  width: 380px;
+  height: 380px;
+  background: rgba(194, 122, 20, 0.04);
+  top: 45%;
+  left: 55%;
+  animation: drift 16s ease-in-out infinite 3s;
 }
 
 /* ─── Left panel ─── */
@@ -129,83 +94,70 @@
   justify-content: center;
   align-items: center;
   padding: 3rem;
-  color: white;
-  animation: fadeIn 0.8s ease-out;
+  background: linear-gradient(160deg, #0D5B4F 0%, #0D6B5D 30%, #146B60 60%, #1A4D45 100%);
+  animation: fadeIn 1s ease-out;
 }
 
 .illustrationWrap {
   position: relative;
   width: 100%;
-  max-width: 480px;
+  max-width: 440px;
 }
 
-/* ─── Heartbeat line animation ─── */
-.heartbeatLine {
-  stroke-dasharray: 200;
-  stroke-dashoffset: 200;
-  animation: drawLine 2s ease-out forwards, heartbeat 3s ease-in-out infinite 2s;
-}
-
-/* ─── Floating medical icons in illustration ─── */
+/* ─── Illustration animations ─── */
 .floatIcon {
-  animation: float 6s ease-in-out infinite;
+  animation: drift 8s ease-in-out infinite;
 }
 
 .floatIcon2 {
-  animation: float 7s ease-in-out infinite 1s;
+  animation: drift 9s ease-in-out infinite 1.5s;
 }
 
 .floatIcon3 {
-  animation: float 5s ease-in-out infinite 0.5s;
+  animation: drift 7s ease-in-out infinite 0.8s;
 }
 
-/* ─── Glassmorphism card ─── */
+/* ─── Right panel card ─── */
 .glassCard {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow:
-    0 8px 32px rgba(0, 26, 51, 0.15),
-    0 2px 8px rgba(0, 26, 51, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  border-radius: 20px;
+  background: #FAFAF8;
+  border: 1px solid #DAD8D3;
+  box-shadow: 0 1px 3px rgba(27, 42, 38, 0.04), 0 8px 24px rgba(27, 42, 38, 0.06);
+  border-radius: 12px;
 }
 
 /* ─── Form animations ─── */
 .formContainer {
-  animation: slideInUp 0.6s ease-out 0.2s both;
+  animation: slideInUp 0.5s ease-out 0.15s both;
 }
 
 .inputGroup {
-  animation: slideInUp 0.5s ease-out both;
+  animation: slideInUp 0.4s ease-out both;
 }
 
-.inputGroup:nth-child(1) { animation-delay: 0.3s; }
-.inputGroup:nth-child(2) { animation-delay: 0.4s; }
+.inputGroup:nth-child(1) { animation-delay: 0.25s; }
+.inputGroup:nth-child(2) { animation-delay: 0.35s; }
 
-/* ─── Input focus glow ─── */
+/* ─── Input styling ─── */
 .inputField {
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1.5px solid #e2e8f0;
+  transition: all 0.2s ease;
+  border: 1.5px solid #DAD8D3;
 }
 
 .inputField:focus {
-  border-color: #0056B3;
-  box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.1), 0 1px 3px rgba(0, 86, 179, 0.08);
-  transform: translateY(-1px);
+  border-color: #0D6B5D;
+  box-shadow: 0 0 0 3px rgba(13, 107, 93, 0.08);
 }
 
-/* ─── Button animations ─── */
+/* ─── Button ─── */
 .submitBtn {
   position: relative;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0, 86, 179, 0.35);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(13, 107, 93, 0.25);
 }
 
 .submitBtn:active:not(:disabled) {
@@ -219,7 +171,7 @@
   left: 50%;
   width: 0;
   height: 0;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   transition: width 0.4s ease, height 0.4s ease;
@@ -230,7 +182,7 @@
   height: 300px;
 }
 
-/* ─── Loading spinner ─── */
+/* ─── Spinner ─── */
 .spinner {
   width: 18px;
   height: 18px;
@@ -245,7 +197,7 @@
   animation: shake 0.4s ease-in-out;
 }
 
-/* ─── Trust badge pulse ─── */
+/* ─── Trust badge ─── */
 .trustBadge {
   position: relative;
 }
@@ -255,33 +207,27 @@
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  border: 1px solid rgba(0, 169, 98, 0.3);
-  animation: pulseRing 2s ease-out infinite;
+  border: 1px solid rgba(11, 158, 107, 0.25);
+  animation: pulseRing 2.5s ease-out infinite;
 }
 
-/* ─── Entrance stagger for left panel text ─── */
+/* ─── Left panel text ─── */
 .brandTitle {
-  animation: slideInLeft 0.7s ease-out 0.1s both;
+  animation: slideInLeft 0.6s ease-out 0.1s both;
 }
 
 .brandTagline {
-  animation: slideInLeft 0.7s ease-out 0.25s both;
+  animation: slideInLeft 0.6s ease-out 0.2s both;
 }
 
 .featureItem {
-  animation: slideInLeft 0.6s ease-out both;
+  animation: slideInLeft 0.5s ease-out both;
 }
 
-.featureItem:nth-child(1) { animation-delay: 0.4s; }
-.featureItem:nth-child(2) { animation-delay: 0.5s; }
-.featureItem:nth-child(3) { animation-delay: 0.6s; }
+.featureItem:nth-child(1) { animation-delay: 0.3s; }
+.featureItem:nth-child(2) { animation-delay: 0.4s; }
+.featureItem:nth-child(3) { animation-delay: 0.5s; }
 
-/* ─── Security badge dot blink ─── */
-.secureDot {
-  animation: blink 2s ease-in-out infinite;
-}
-
-/* ─── Responsive ─── */
 @media (max-width: 1023px) {
   .leftPanel {
     display: none;
