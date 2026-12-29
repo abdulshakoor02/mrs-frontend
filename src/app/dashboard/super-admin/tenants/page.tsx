@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import { api } from "@/lib/api";
 import DataTable from "@/components/DataTable";
 import PageState from "@/components/PageState";
 import Modal from "@/components/Modal";
+import { PageTransition, Reveal } from "@/components/motion";
 import { Tenant } from "@/types";
-import { Plus, Copy, Check, Building2, Search } from "lucide-react";
+import { Plus, Copy, Check } from "lucide-react";
+
+const fieldClass =
+  "w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm text-on-surface placeholder:text-on-neutral/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all";
 
 export default function TenantsPage() {
   const [tenants, setTenants] = useState<Tenant[]>([]);
@@ -95,201 +100,214 @@ export default function TenantsPage() {
   };
 
   return (
-    <div>
-      {/* Page header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold text-on-surface tracking-tight">Tenants</h1>
-          <p className="text-sm text-on-neutral mt-1">Manage all healthcare tenants</p>
-        </div>
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white rounded-xl text-sm font-semibold hover:bg-primary transition-all duration-200 shadow-sm shadow-accent/20 hover:shadow-md hover:shadow-accent/30 hover:-translate-y-0.5"
-        >
-          <Plus size={18} />
-          Add Tenant
-        </button>
-      </div>
-
-      {/* Credentials success banner */}
-      {credentials && (
-        <div className="mb-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 shadow-sm">
-          <h3 className="text-sm font-bold text-emerald-800 mb-3 flex items-center gap-2">
-            <Check size={16} className="text-emerald-600" />
-            Tenant created successfully! Admin credentials:
-          </h3>
-          <div className="space-y-2 max-w-md">
-            <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-emerald-100 shadow-sm">
-              <div>
-                <span className="text-xs text-on-neutral font-medium">Email</span>
-                <p className="text-sm font-semibold text-on-surface">{credentials.email}</p>
-              </div>
-              <button
-                onClick={() => handleCopy(credentials.email, "email")}
-                className="p-2 rounded-lg hover:bg-neutral text-on-neutral transition-colors"
-                title="Copy email"
-              >
-                {copiedField === "email" ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
-              </button>
-            </div>
-            <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3 border border-emerald-100 shadow-sm">
-              <div>
-                <span className="text-xs text-on-neutral font-medium">Password</span>
-                <p className="text-sm font-semibold text-on-surface font-mono">{credentials.password}</p>
-              </div>
-              <button
-                onClick={() => handleCopy(credentials.password, "password")}
-                className="p-2 rounded-lg hover:bg-neutral text-on-neutral transition-colors"
-                title="Copy password"
-              >
-                {copiedField === "password" ? <Check size={16} className="text-emerald-600" /> : <Copy size={16} />}
-              </button>
-            </div>
+    <PageTransition>
+      <div>
+        {/* Page header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Tenants</h1>
+            <p className="text-sm text-on-neutral mt-1">Manage all healthcare tenants</p>
           </div>
-          <p className="text-xs text-on-neutral mt-3">
-            Share these credentials with the tenant admin. They can log in and change their password.
-          </p>
-          <button
-            onClick={() => setCredentials(null)}
-            className="mt-3 text-xs text-emerald-700 font-semibold hover:underline"
+          <motion.button
+            type="button"
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all duration-200 shadow-card hover:shadow-card-hover"
           >
-            Dismiss
-          </button>
+            <Plus size={18} />
+            Add Tenant
+          </motion.button>
         </div>
-      )}
 
-      <PageState loading={loading} error={error} onRetry={fetchData}>
-        <DataTable
-          columns={[
-            { key: "name", header: "Name" },
-            { key: "slug", header: "Slug" },
-            { key: "email", header: "Email" },
-            { key: "phone", header: "Phone" },
-            {
-              key: "is_active",
-              header: "Status",
-              render: (row) => (
-                <span
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
-                    row.is_active
-                      ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                      : "bg-rose-50 text-rose-700 border border-rose-200"
-                  }`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${row.is_active ? "bg-emerald-500" : "bg-rose-500"}`} />
-                  {row.is_active ? "Active" : "Inactive"}
-                </span>
-              ),
-            },
-          ]}
-          data={tenants}
-          total={total}
-          page={page}
-          limit={20}
-          onPageChange={setPage}
-        />
-      </PageState>
-
-      <Modal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); resetForm(); }} title="Add Tenant">
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {formError && (
-            <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">
-              {formError}
+        {/* Credentials success banner */}
+        {credentials && (
+          <Reveal className="mb-6">
+            <div className="bg-success-tint border border-success/20 rounded-2xl p-5 shadow-card">
+              <h3 className="text-sm font-bold text-success-text mb-3 flex items-center gap-2">
+                <Check size={16} className="text-success" />
+                Tenant created successfully! Admin credentials:
+              </h3>
+              <div className="space-y-2 max-w-md">
+                <div className="flex items-center justify-between bg-surface rounded-xl px-4 py-3 border border-success/15 shadow-card">
+                  <div>
+                    <span className="text-xs text-on-neutral font-medium">Email</span>
+                    <p className="text-sm font-semibold text-on-surface">{credentials.email}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(credentials.email, "email")}
+                    className="p-2 rounded-lg hover:bg-neutral text-on-neutral hover:text-on-surface transition-colors"
+                    title="Copy email"
+                  >
+                    {copiedField === "email" ? <Check size={16} className="text-success" /> : <Copy size={16} />}
+                  </button>
+                </div>
+                <div className="flex items-center justify-between bg-surface rounded-xl px-4 py-3 border border-success/15 shadow-card">
+                  <div>
+                    <span className="text-xs text-on-neutral font-medium">Password</span>
+                    <p className="text-sm font-semibold text-on-surface font-mono">{credentials.password}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(credentials.password, "password")}
+                    className="p-2 rounded-lg hover:bg-neutral text-on-neutral hover:text-on-surface transition-colors"
+                    title="Copy password"
+                  >
+                    {copiedField === "password" ? <Check size={16} className="text-success" /> : <Copy size={16} />}
+                  </button>
+                </div>
+              </div>
+              <p className="text-xs text-on-neutral mt-3">
+                Share these credentials with the tenant admin. They can log in and change their password.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCredentials(null)}
+                className="mt-3 text-xs text-primary font-semibold hover:underline"
+              >
+                Dismiss
+              </button>
             </div>
-          )}
+          </Reveal>
+        )}
 
-          <div>
-            <label className="block text-sm font-semibold text-on-surface mb-1.5">
-              Name <span className="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              value={form.name}
-              onChange={(e) => handleNameChange(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-              placeholder="e.g. Acme Hospital"
-              required
+        <PageState loading={loading} error={error} onRetry={fetchData}>
+          <Reveal>
+            <DataTable
+              columns={[
+                { key: "name", header: "Name" },
+                { key: "slug", header: "Slug" },
+                { key: "email", header: "Email" },
+                { key: "phone", header: "Phone" },
+                {
+                  key: "is_active",
+                  header: "Status",
+                  render: (row) => (
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border ${
+                        row.is_active
+                          ? "bg-success-tint text-success-text border-success/20"
+                          : "bg-danger-tint text-danger-text border-danger/20"
+                      }`}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${row.is_active ? "bg-success" : "bg-danger"}`} />
+                      {row.is_active ? "Active" : "Inactive"}
+                    </span>
+                  ),
+                },
+              ]}
+              data={tenants}
+              total={total}
+              page={page}
+              limit={20}
+              onPageChange={setPage}
             />
-          </div>
+          </Reveal>
+        </PageState>
 
-          <div>
-            <label className="block text-sm font-semibold text-on-surface mb-1.5">
-              Slug <span className="text-danger">*</span>
-            </label>
-            <input
-              type="text"
-              value={form.slug}
-              onChange={(e) => setForm((prev) => ({ ...prev, slug: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-              placeholder="e.g. acme-hospital"
-              required
-            />
-            <p className="mt-1 text-xs text-on-neutral">Auto-generated from name. Used in URLs.</p>
-          </div>
+        <Modal isOpen={isModalOpen} onClose={() => { setIsModalOpen(false); resetForm(); }} title="Add Tenant">
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {formError && (
+              <div className="p-3 rounded-xl bg-danger-tint border border-danger/20 text-danger-text text-sm font-medium">
+                {formError}
+              </div>
+            )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-on-surface mb-1.5">Email</label>
-              <input
-                type="email"
-                value={form.email}
-                onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-                placeholder="contact@example.com"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-on-surface mb-1.5">Phone</label>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">
+                Name <span className="text-danger">*</span>
+              </label>
               <input
                 type="text"
-                value={form.phone}
-                onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
-                className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all"
-                placeholder="+1 234 567 890"
+                value={form.name}
+                onChange={(e) => handleNameChange(e.target.value)}
+                className={fieldClass}
+                placeholder="e.g. Acme Hospital"
+                required
               />
             </div>
-          </div>
 
-          <div>
-            <label className="block text-sm font-semibold text-on-surface mb-1.5">Address</label>
-            <textarea
-              value={form.address}
-              onChange={(e) => setForm((prev) => ({ ...prev, address: e.target.value }))}
-              className="w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-all resize-none"
-              rows={3}
-              placeholder="Full address"
-            />
-          </div>
+            <div>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">
+                Slug <span className="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                value={form.slug}
+                onChange={(e) => setForm((prev) => ({ ...prev, slug: e.target.value }))}
+                className={fieldClass}
+                placeholder="e.g. acme-hospital"
+                required
+              />
+              <p className="mt-1 text-xs text-on-neutral">Auto-generated from name. Used in URLs.</p>
+            </div>
 
-          <div className="flex items-center gap-3">
-            <input
-              type="checkbox"
-              id="is_active"
-              checked={form.is_active}
-              onChange={(e) => setForm((prev) => ({ ...prev, is_active: e.target.checked }))}
-              className="w-4 h-4 rounded border-border text-accent focus:ring-accent/20"
-            />
-            <label htmlFor="is_active" className="text-sm font-medium text-on-surface">Active</label>
-          </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-semibold text-on-surface mb-1.5">Email</label>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))}
+                  className={fieldClass}
+                  placeholder="contact@example.com"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-semibold text-on-surface mb-1.5">Phone</label>
+                <input
+                  type="text"
+                  value={form.phone}
+                  onChange={(e) => setForm((prev) => ({ ...prev, phone: e.target.value }))}
+                  className={fieldClass}
+                  placeholder="+1 234 567 890"
+                />
+              </div>
+            </div>
 
-          <div className="flex justify-end gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => { setIsModalOpen(false); resetForm(); }}
-              className="px-5 py-2.5 rounded-xl border border-border text-sm font-semibold text-on-surface hover:bg-neutral transition-all"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="px-5 py-2.5 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-primary transition-all disabled:opacity-50 shadow-sm shadow-accent/20"
-            >
-              {submitting ? "Creating..." : "Create Tenant"}
-            </button>
-          </div>
-        </form>
-      </Modal>
-    </div>
+            <div>
+              <label className="block text-sm font-semibold text-on-surface mb-1.5">Address</label>
+              <textarea
+                value={form.address}
+                onChange={(e) => setForm((prev) => ({ ...prev, address: e.target.value }))}
+                className={`${fieldClass} resize-none`}
+                rows={3}
+                placeholder="Full address"
+              />
+            </div>
+
+            <div className="flex items-center gap-3">
+              <input
+                type="checkbox"
+                id="is_active"
+                checked={form.is_active}
+                onChange={(e) => setForm((prev) => ({ ...prev, is_active: e.target.checked }))}
+                className="w-4 h-4 rounded border-border text-primary accent-primary focus:ring-primary/25"
+              />
+              <label htmlFor="is_active" className="text-sm font-medium text-on-surface">Active</label>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => { setIsModalOpen(false); resetForm(); }}
+                className="px-5 py-2.5 rounded-xl border border-border text-sm font-semibold text-on-surface hover:bg-neutral transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all disabled:opacity-50 shadow-card"
+              >
+                {submitting ? "Creating..." : "Create Tenant"}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      </div>
+    </PageTransition>
   );
 }

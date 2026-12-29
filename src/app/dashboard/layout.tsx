@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import Sidebar from "@/components/Sidebar";
 import Topbar from "@/components/Topbar";
 import ErrorBoundary from "@/components/ErrorBoundary";
-import { Menu } from "lucide-react";
+
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export default function DashboardLayout({
   children,
@@ -46,8 +49,12 @@ export default function DashboardLayout({
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-neutral">
-        <div className="w-10 h-10 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
+      <div className="app-ambient-bg flex min-h-screen items-center justify-center">
+        <div
+          role="status"
+          aria-label="Loading"
+          className="h-10 w-10 animate-spin rounded-full border-2 border-primary/20 border-t-primary"
+        />
       </div>
     );
   }
@@ -55,13 +62,21 @@ export default function DashboardLayout({
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-neutral flex">
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 bg-black/30 z-40 lg:hidden transition-opacity"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
+    <div className="app-ambient-bg flex min-h-screen">
+      <AnimatePresence>
+        {sidebarOpen && (
+          <motion.div
+            key="sidebar-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className="fixed inset-0 z-40 bg-on-surface/25 lg:hidden"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+      </AnimatePresence>
 
       <Sidebar
         isOpen={sidebarOpen}
@@ -70,18 +85,28 @@ export default function DashboardLayout({
         onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
       />
 
-      <div className={`flex-1 transition-all duration-300 ${sidebarCollapsed ? "lg:ml-[68px]" : "lg:ml-[248px]"}`}>
+      <div
+        className={`min-w-0 flex-1 transition-[margin-left] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          sidebarCollapsed ? "lg:ml-[68px]" : "lg:ml-[248px]"
+        }`}
+      >
         <Topbar>
-          <button
+          <motion.button
+            type="button"
             onClick={() => setSidebarOpen(true)}
-            className="lg:hidden w-9 h-9 flex items-center justify-center rounded-md hover:bg-neutral text-on-surface transition-colors"
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+            className="flex h-9 w-9 items-center justify-center rounded-xl text-on-surface transition-colors hover:bg-on-surface/5 lg:hidden"
             aria-label="Open menu"
           >
             <Menu size={18} />
-          </button>
+          </motion.button>
         </Topbar>
-        <main className="p-4 md:p-6 lg:p-8 max-w-[1440px]">
-          <ErrorBoundary>{children}</ErrorBoundary>
+        <main className="max-w-[1440px] p-4 md:p-6 lg:p-8">
+          <ErrorBoundary>
+            {children}
+          </ErrorBoundary>
         </main>
       </div>
     </div>
