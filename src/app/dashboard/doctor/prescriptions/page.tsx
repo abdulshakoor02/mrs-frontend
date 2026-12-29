@@ -72,7 +72,7 @@ export default function PrescriptionsPage() {
     if (form.patient_id) {
       api
         .get(`/appointments?patient_id=${form.patient_id}&limit=20`)
-        .then((res) => setAppointments(res.data.data))
+        .then((res) => setAppointments(Array.isArray(res.data.data) ? res.data.data : []))
         .catch(() => setAppointments([]));
     } else {
       setAppointments([]);
@@ -166,7 +166,8 @@ export default function PrescriptionsPage() {
               {
                 key: "medications",
                 header: "Medications",
-                render: (row) => row.medications.map((m: any) => m.name).join(", "),
+                render: (row) =>
+                  (row.medications ?? []).map((m) => m?.name).filter(Boolean).join(", ") || "—",
               },
               { key: "advice", header: "Advice" },
               {
@@ -202,7 +203,7 @@ export default function PrescriptionsPage() {
                 <select name="patient_id" value={form.patient_id} onChange={handleChange} required className={inputClass}>
                   <option value="">Select patient</option>
                   {patients.map((p) => (
-                    <option key={p.user_id} value={p.user_id}>
+                    <option key={p.id || p.user_id} value={p.user_id}>
                       {p.name}
                     </option>
                   ))}
