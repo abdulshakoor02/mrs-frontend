@@ -1,6 +1,16 @@
 "use client";
 
 import { Loader2, AlertCircle, Inbox } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
+
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const stateMotion = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -4 },
+  transition: { duration: 0.25, ease: EASE_OUT },
+};
 
 interface PageStateProps {
   loading: boolean;
@@ -19,44 +29,63 @@ export default function PageState({
   onRetry,
   children,
 }: PageStateProps) {
-  if (loading) {
-    return (
-      <div className="min-h-[360px] flex flex-col items-center justify-center gap-4">
-        <Loader2 size={28} className="text-primary animate-spin" />
-        <p className="text-sm text-on-neutral">Loading data...</p>
-      </div>
-    );
-  }
+  const showContent = !loading && !error && !empty;
+  const minHeightClass = loading || error ? "min-h-[360px]" : "min-h-[280px]";
 
-  if (error) {
-    return (
-      <div className="min-h-[360px] flex flex-col items-center justify-center gap-4 p-8">
-        <div className="w-14 h-14 rounded-lg bg-danger-tint flex items-center justify-center">
-          <AlertCircle size={24} className="text-danger" />
-        </div>
-        <p className="text-sm text-on-neutral text-center max-w-md">{error}</p>
-        {onRetry && (
-          <button
-            onClick={onRetry}
-            className="px-5 py-2.5 bg-primary text-white rounded-md hover:bg-[#0A5A4E] transition-colors text-sm font-medium"
+  return (
+    <div className={`relative ${showContent ? "" : minHeightClass}`}>
+      <AnimatePresence initial={false}>
+        {loading && (
+          <motion.div
+            key="loading"
+            {...stateMotion}
+            role="status"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4"
           >
-            Try Again
-          </button>
+            <Loader2 size={28} className="animate-spin text-primary" />
+            <p className="text-sm text-on-neutral">Loading data...</p>
+          </motion.div>
         )}
-      </div>
-    );
-  }
 
-  if (empty) {
-    return (
-      <div className="min-h-[280px] flex flex-col items-center justify-center gap-4 p-8">
-        <div className="w-14 h-14 rounded-lg bg-neutral flex items-center justify-center">
-          <Inbox size={24} className="text-on-neutral" />
-        </div>
-        <p className="text-sm text-on-neutral">{emptyMessage}</p>
-      </div>
-    );
-  }
+        {!loading && error && (
+          <motion.div
+            key="error"
+            {...stateMotion}
+            role="alert"
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8"
+          >
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-danger-tint shadow-card">
+              <AlertCircle size={24} className="text-danger" />
+            </div>
+            <p className="max-w-md text-center text-sm text-on-neutral">{error}</p>
+            {onRetry && (
+              <motion.button
+                type="button"
+                onClick={onRetry}
+                whileTap={{ scale: 0.97 }}
+                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                Try Again
+              </motion.button>
+            )}
+          </motion.div>
+        )}
 
-  return <>{children}</>;
+        {!loading && !error && empty && (
+          <motion.div
+            key="empty"
+            {...stateMotion}
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8"
+          >
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral shadow-card">
+              <Inbox size={24} className="text-on-neutral" />
+            </div>
+            <p className="text-sm text-on-neutral">{emptyMessage}</p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {showContent && children}
+    </div>
+  );
 }

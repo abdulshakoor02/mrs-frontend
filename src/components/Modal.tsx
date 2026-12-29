@@ -1,7 +1,32 @@
 "use client";
 
 import { X } from "lucide-react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useEffect, useRef } from "react";
+
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const backdropVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { duration: 0.2, ease: EASE_OUT } },
+  exit: { opacity: 0, transition: { duration: 0.16, ease: EASE_OUT } },
+};
+
+const panelVariants: Variants = {
+  hidden: { opacity: 0, y: 16, scale: 0.97 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { type: "spring", stiffness: 340, damping: 30, mass: 0.9 },
+  },
+  exit: {
+    opacity: 0,
+    y: 8,
+    scale: 0.98,
+    transition: { duration: 0.16, ease: EASE_OUT },
+  },
+};
 
 interface ModalProps {
   isOpen: boolean;
@@ -40,45 +65,68 @@ export default function Modal({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      onClick={(e) => {
-        if (e.target === overlayRef.current) onClose();
-      }}
-    >
-      <div className={`bg-surface rounded-lg border border-border shadow-lg w-full ${maxWidth} max-h-[90vh] flex flex-col`}>
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
-          <h2 className="text-base font-semibold text-on-surface">{title}</h2>
-          <button
-            onClick={onClose}
-            className="p-1 rounded-md hover:bg-neutral text-on-neutral hover:text-on-surface transition-colors"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="modal-backdrop"
+          ref={overlayRef}
+          variants={backdropVariants}
+          initial="hidden"
+          animate="visible"
+          exit="exit"
+          role="presentation"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-on-surface/40 p-4"
+          onClick={(e) => {
+            if (e.target === overlayRef.current) onClose();
+          }}
+        >
+          <motion.div
+            variants={panelVariants}
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            className={`glass-panel flex w-full ${maxWidth} max-h-[90vh] flex-col overflow-hidden rounded-2xl`}
           >
-            <X size={18} />
-          </button>
-        </div>
-        <div className="px-5 py-4 overflow-y-auto flex-1">{children}</div>
-        {onSubmit && (
-          <div className="flex justify-end gap-3 px-5 py-3.5 border-t border-border">
-            <button
-              onClick={onClose}
-              className="px-4 py-2 rounded-md border border-border text-on-neutral hover:bg-neutral text-sm font-medium transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              onClick={onSubmit}
-              disabled={submitDisabled}
-              className="px-4 py-2 rounded-md bg-primary text-white hover:bg-[#0A5A4E] disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium transition-colors"
-            >
-              {submitLabel}
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
+            <div className="flex items-center justify-between gap-4 border-b border-border/70 bg-surface/60 px-5 py-3.5">
+              <h2 className="text-base font-semibold tracking-tight text-on-surface">{title}</h2>
+              <motion.button
+                type="button"
+                onClick={onClose}
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                className="rounded-lg p-1.5 text-on-neutral transition-colors hover:bg-neutral hover:text-on-surface"
+                aria-label="Close modal"
+              >
+                <X size={18} />
+              </motion.button>
+            </div>
+            <div className="flex-1 overflow-y-auto bg-surface/75 px-5 py-4">{children}</div>
+            {onSubmit && (
+              <div className="flex justify-end gap-3 border-t border-border/70 bg-surface/60 px-5 py-3.5">
+                <motion.button
+                  type="button"
+                  onClick={onClose}
+                  whileTap={{ scale: 0.97 }}
+                  className="rounded-xl border border-border px-4 py-2 text-sm font-medium text-on-neutral transition-colors hover:bg-neutral"
+                >
+                  Cancel
+                </motion.button>
+                <motion.button
+                  type="button"
+                  onClick={onSubmit}
+                  disabled={submitDisabled}
+                  whileTap={submitDisabled ? undefined : { scale: 0.97 }}
+                  className="rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {submitLabel}
+                </motion.button>
+              </div>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

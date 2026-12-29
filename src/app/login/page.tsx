@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, type Variants } from "motion/react";
 import { useAuth } from "@/hooks/useAuth";
 import {
   Shield,
@@ -12,6 +13,52 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import styles from "./login.module.css";
+
+/** Shared easing curve (matches the app's --ease-out-expo token). */
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const brandContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.09, delayChildren: 0.12 } },
+};
+
+const brandItem: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: EASE_OUT },
+  },
+};
+
+const tileContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.06 } },
+};
+
+const tileItem: Variants = {
+  hidden: { opacity: 0, y: 14, scale: 0.96 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.45, ease: EASE_OUT },
+  },
+};
+
+const formContainer: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.12 } },
+};
+
+const formItem: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: EASE_OUT },
+  },
+};
 
 function MedicalIllustration() {
   return (
@@ -104,132 +151,203 @@ export default function LoginPage() {
 
   return (
     <div className={styles.bgContainer}>
-      <div className={`${styles.orb} ${styles.orb1}`} />
-      <div className={`${styles.orb} ${styles.orb2}`} />
-      <div className={`${styles.orb} ${styles.orb3}`} />
+      <div className={`${styles.orb} ${styles.orb1}`} aria-hidden="true" />
+      <div className={`${styles.orb} ${styles.orb2}`} aria-hidden="true" />
+      <div className={`${styles.orb} ${styles.orb3}`} aria-hidden="true" />
 
       {/* ─── LEFT PANEL ─── */}
       <div className={`${styles.leftPanel} hidden lg:flex lg:w-1/2 xl:w-[52%]`}>
-        <div className="max-w-lg">
-          <div className="flex items-center gap-3 mb-5">
-            <div className="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center border border-white/15">
-              <HeartPulse className="w-6 h-6 text-emerald-300" />
+        <motion.div
+          className="relative z-10 w-full max-w-lg"
+          variants={brandContainer}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.div variants={brandItem} className="mb-6 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-lg shadow-black/10 backdrop-blur-md">
+              <HeartPulse className="h-6 w-6 text-emerald-300" />
             </div>
             <div>
-              <h1 className={`text-3xl font-semibold tracking-tight text-white ${styles.brandTitle}`}>
+              <h1 className="text-3xl font-semibold tracking-tight text-white">
                 MRS
               </h1>
-              <p className="text-white/50 text-sm">
+              <p className="text-sm font-medium text-white/70">
+                Medical Records System
+              </p>
+            </div>
+          </motion.div>
+
+          <motion.h2
+            variants={brandItem}
+            className="mb-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white xl:text-5xl"
+          >
+            Precision
+            <br />
+            <span className="text-emerald-300">Clinical</span> Management
+          </motion.h2>
+          <motion.p
+            variants={brandItem}
+            className="mb-8 max-w-md text-lg leading-relaxed text-white/75"
+          >
+            Streamline patient records, appointments, and clinical workflows
+            with a modern medical platform.
+          </motion.p>
+
+          <motion.div
+            variants={brandItem}
+            className={`${styles.illustrationWrap} relative`}
+          >
+            <div className="absolute inset-[-20px] rounded-2xl border border-white/10 bg-white/[0.04]" />
+            <MedicalIllustration />
+          </motion.div>
+
+          <motion.div
+            variants={tileContainer}
+            className="mt-8 grid grid-cols-3 gap-3"
+          >
+            {[
+              { icon: FileText, label: "Digital Records" },
+              { icon: Stethoscope, label: "Patient Care" },
+              { icon: Activity, label: "Analytics" },
+            ].map((feat) => (
+              <motion.div
+                key={feat.label}
+                variants={tileItem}
+                className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-sm"
+              >
+                <feat.icon className="h-5 w-5 text-emerald-300" />
+                <span className="text-xs font-medium text-white/80">
+                  {feat.label}
+                </span>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* ─── RIGHT PANEL ─── */}
+      <div className="relative z-10 flex flex-1 items-center justify-center overflow-hidden p-5 sm:p-8 lg:p-12">
+        <div aria-hidden="true" className={styles.cardGlow} />
+        <div aria-hidden="true" className={styles.cardGlowWarm} />
+
+        <motion.div
+          className={`${styles.glassCard} relative z-10 w-full max-w-md p-7 sm:p-10`}
+          initial={{ opacity: 0, y: 28, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.65, ease: EASE_OUT, delay: 0.1 }}
+        >
+          {/* Mobile brand header */}
+          <div className="mb-7 flex items-center gap-3 lg:hidden">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
+              <HeartPulse className="h-6 w-6" />
+            </div>
+            <div>
+              <h1 className="text-xl font-semibold tracking-tight text-on-surface">
+                MRS
+              </h1>
+              <p className="text-xs font-medium text-on-neutral">
                 Medical Records System
               </p>
             </div>
           </div>
 
-          <h2 className={`text-4xl xl:text-5xl font-semibold leading-tight mb-4 text-white ${styles.brandTitle}`}>
-            Precision
-            <br />
-            <span className="text-emerald-300">Clinical</span> Management
-          </h2>
-          <p className="text-lg text-white/55 mb-8 max-w-md">
-            Streamline patient records, appointments, and clinical workflows 
-            with a modern medical platform.
-          </p>
-
-          <div className={`${styles.illustrationWrap} relative`}>
-            <div className="absolute inset-[-20px] rounded-2xl bg-white/[0.03] border border-white/10" />
-            <MedicalIllustration />
-          </div>
-
-          <div className="grid grid-cols-3 gap-3 mt-8">
-            {[
-              { icon: FileText, label: "Digital Records" },
-              { icon: Stethoscope, label: "Patient Care" },
-              { icon: Activity, label: "Analytics" },
-            ].map((feat, i) => (
-              <div
-                key={i}
-                className={`flex flex-col items-center gap-2 p-3 rounded-lg bg-white/5 border border-white/8 ${styles.featureItem}`}
-              >
-                <feat.icon className="w-5 h-5 text-emerald-300" />
-                <span className="text-xs text-white/60 font-medium">{feat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ─── RIGHT PANEL ─── */}
-      <div className="flex-1 flex items-center justify-center p-6 sm:p-8 lg:p-12 relative z-10">
-        <div className={`${styles.glassCard} w-full max-w-md p-8 sm:p-10 ${styles.formContainer}`}>
-          {/* Mobile brand header */}
-          <div className="lg:hidden flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-emerald-50 flex items-center justify-center">
-              <HeartPulse className="w-6 h-6 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-xl font-semibold text-on-surface">MRS</h1>
-              <p className="text-xs text-on-neutral">Medical Records System</p>
-            </div>
-          </div>
-
-          <div className="hidden lg:block text-center mb-8">
-            <h2 className="text-2xl font-semibold text-on-surface">Welcome back</h2>
-            <p className="text-on-neutral mt-1 text-sm">
+          <div className="mb-8 hidden text-center lg:block">
+            <h2 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-on-surface">
+              Welcome back
+            </h2>
+            <p className="mt-1.5 text-sm text-on-neutral">
               Sign in to your healthcare dashboard
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className={styles.inputGroup}>
-              <label className="block text-sm font-semibold text-on-surface mb-1.5">
+          <motion.form
+            onSubmit={handleSubmit}
+            className="space-y-5"
+            variants={formContainer}
+            initial="hidden"
+            animate="show"
+          >
+            <motion.div variants={formItem}>
+              <label
+                htmlFor="email"
+                className="mb-1.5 block text-sm font-semibold text-on-surface"
+              >
                 Email address
               </label>
               <input
+                id="email"
                 type="email"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`${styles.inputField} w-full px-4 py-3 rounded-lg bg-white text-on-surface placeholder:text-gray-400 outline-none`}
+                className={`${styles.inputField} w-full rounded-xl px-4 py-3 text-[15px] text-on-surface placeholder:text-on-neutral/55`}
                 placeholder="doctor@hospital.com"
                 required
                 disabled={isLoading}
               />
-            </div>
+            </motion.div>
 
-            <div className={styles.inputGroup}>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-semibold text-on-surface">
+            <motion.div variants={formItem}>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-semibold text-on-surface"
+                >
                   Password
                 </label>
                 <button
                   type="button"
-                  className="text-xs text-accent hover:text-primary font-medium transition-colors"
-                  onClick={() => alert("Contact your system administrator to reset your password.")}
+                  className="text-xs font-medium text-accent transition-colors hover:text-primary"
+                  onClick={() =>
+                    alert(
+                      "Contact your system administrator to reset your password."
+                    )
+                  }
                 >
                   Forgot password?
                 </button>
               </div>
               <input
+                id="password"
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`${styles.inputField} w-full px-4 py-3 rounded-lg bg-white text-on-surface placeholder:text-gray-400 outline-none`}
+                className={`${styles.inputField} w-full rounded-xl px-4 py-3 text-[15px] text-on-surface placeholder:text-on-neutral/55`}
                 placeholder="••••••••"
                 required
                 disabled={isLoading}
               />
-            </div>
+            </motion.div>
 
-            {error && (
-              <div className={`flex items-center gap-2 text-danger text-sm bg-danger-tint px-3 py-2.5 rounded-md ${styles.shake}`}>
-                <Shield className="w-4 h-4 flex-shrink-0" />
-                <span>{error}</span>
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {error && (
+                <motion.div
+                  key="login-error"
+                  role="alert"
+                  initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.22, ease: EASE_OUT }}
+                >
+                  <div
+                    className={`${styles.shake} flex items-center gap-2.5 rounded-xl border border-danger/15 bg-danger-tint px-3.5 py-3 text-sm text-danger-text`}
+                  >
+                    <Shield className="h-4 w-4 flex-shrink-0" />
+                    <span>{error}</span>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
-            <button
+            <motion.button
               type="submit"
               disabled={isLoading}
-              className={`${styles.submitBtn} w-full bg-primary hover:bg-[#0A5A4E] text-white font-semibold py-3.5 rounded-lg flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed`}
+              aria-busy={isLoading}
+              whileHover={isLoading ? undefined : { y: -2 }}
+              whileTap={isLoading ? undefined : { scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 420, damping: 28 }}
+              className={`${styles.submitBtn} flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60`}
             >
               {isLoading ? (
                 <>
@@ -238,32 +356,34 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <Lock className="w-4 h-4" />
+                  <Lock className="h-4 w-4" />
                   <span>Sign In</span>
                 </>
               )}
-            </button>
-          </form>
+            </motion.button>
+          </motion.form>
 
-          <div className="flex items-center gap-3 my-6">
-            <div className="flex-1 h-px bg-border" />
-            <span className="text-xs text-on-neutral font-medium uppercase tracking-wider">
+          <div className="my-6 flex items-center gap-3">
+            <div className="h-px flex-1 bg-border" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-on-neutral">
               Secure Connection
             </span>
-            <div className="flex-1 h-px bg-border" />
+            <div className="h-px flex-1 bg-border" />
           </div>
 
-          <div className="flex items-center justify-center gap-4">
-            <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-success-tint text-success-text text-xs font-medium ${styles.trustBadge}`}>
-              <CheckCircle2 className="w-3.5 h-3.5" />
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <div
+              className={`${styles.trustBadge} flex items-center gap-1.5 rounded-full bg-success-tint px-3 py-1.5 text-xs font-medium text-success-text`}
+            >
+              <CheckCircle2 className="h-3.5 w-3.5" />
               <span>End-to-end encrypted</span>
             </div>
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-accent-tint text-primary text-xs font-medium">
-              <div className="w-1.5 h-1.5 rounded-full bg-success" />
+            <div className="flex items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1.5 text-xs font-medium text-primary">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" />
               <span>Active</span>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

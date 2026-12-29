@@ -1,4 +1,11 @@
-/* ─── Subtle ambient background ─── */
+/* ═══════════════════════════════════════════════════════════════
+   Login page — glassmorphism + ambient motion
+   Layout/intro animations are handled by motion/react in page.tsx.
+   CSS here covers continuously-running decoration, the frosted card
+   surface, inputs and the error shake.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── Ambient keyframes (decorative, continuous) ─── */
 @keyframes drift {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   33% { transform: translate(8px, -12px) rotate(1deg); }
@@ -6,23 +13,8 @@
 }
 
 @keyframes breathe {
-  0%, 100% { opacity: 0.6; }
+  0%, 100% { opacity: 0.55; }
   50% { opacity: 0.85; }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-24px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes shake {
@@ -42,69 +34,99 @@
   100% { transform: scale(2.2); opacity: 0; }
 }
 
-/* ─── Background container ─── */
+/* ─── Page shell ───
+   The body already carries .app-ambient-bg, so the shell stays
+   transparent and the orbs/glows layer on top of it. */
 .bgContainer {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  background: #F3F2EE;
   overflow: hidden;
+  background: transparent;
 }
 
 /* ─── Ambient blobs ─── */
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(110px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .orb1 {
-  width: 640px;
-  height: 640px;
-  background: rgba(13, 107, 93, 0.08);
-  top: -15%;
-  left: -8%;
-  animation: drift 18s ease-in-out infinite;
+  width: 620px;
+  height: 620px;
+  background: rgba(15, 139, 109, 0.16);
+  top: -18%;
+  left: -10%;
+  animation: drift 20s ease-in-out infinite;
 }
 
 .orb2 {
-  width: 500px;
-  height: 500px;
-  background: rgba(59, 130, 164, 0.06);
-  bottom: -12%;
-  right: -6%;
-  animation: drift 20s ease-in-out infinite reverse;
+  width: 520px;
+  height: 520px;
+  background: rgba(59, 130, 164, 0.14);
+  bottom: -16%;
+  right: -8%;
+  animation: drift 24s ease-in-out infinite reverse;
 }
 
 .orb3 {
-  width: 380px;
-  height: 380px;
-  background: rgba(194, 122, 20, 0.04);
-  top: 45%;
-  left: 55%;
-  animation: drift 16s ease-in-out infinite 3s;
+  width: 400px;
+  height: 400px;
+  background: rgba(194, 122, 20, 0.10);
+  top: 42%;
+  left: 50%;
+  animation: drift 18s ease-in-out infinite 3s;
 }
 
-/* ─── Left panel ─── */
+/* ─── Left brand panel ───
+   Deep emerald/teal gradient with a faint dot texture and two soft
+   radial highlights so the dark side feels dimensional, not flat. */
 .leftPanel {
   position: relative;
-  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 3rem;
-  background: linear-gradient(160deg, #0D5B4F 0%, #0D6B5D 30%, #146B60 60%, #1A4D45 100%);
-  animation: fadeIn 1s ease-out;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(75% 60% at 12% 8%, rgba(163, 217, 200, 0.16), transparent 62%),
+    radial-gradient(60% 55% at 88% 92%, rgba(59, 130, 164, 0.18), transparent 68%),
+    linear-gradient(155deg, #0A4A41 0%, #0D6B5D 36%, #12776A 64%, #0F3F3A 100%);
 }
 
+.leftPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(75% 60% at 28% 18%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(75% 60% at 28% 18%, #000 0%, transparent 78%);
+  pointer-events: none;
+}
+
+/* ─── Illustration ─── */
 .illustrationWrap {
   position: relative;
   width: 100%;
   max-width: 440px;
 }
 
-/* ─── Illustration animations ─── */
+.illustrationWrap::before {
+  content: "";
+  position: absolute;
+  inset: -30px;
+  border-radius: 28px;
+  background: radial-gradient(60% 60% at 50% 45%, rgba(163, 217, 200, 0.18), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
 .floatIcon {
   animation: drift 8s ease-in-out infinite;
 }
@@ -117,119 +139,131 @@
   animation: drift 7s ease-in-out infinite 0.8s;
 }
 
-/* ─── Right panel card ─── */
+/* ─── Ambient glow behind the glass card ───
+   These blurred brand-colored shapes sit behind the frosted card so
+   the backdrop-filter has real color/depth to refract. */
+.cardGlow,
+.cardGlowWarm {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.cardGlow {
+  top: 50%;
+  left: 50%;
+  width: min(86vw, 620px);
+  height: min(86vw, 620px);
+  transform: translate(-50%, -56%);
+  background: radial-gradient(
+    circle at 35% 32%,
+    rgba(15, 139, 109, 0.42),
+    rgba(13, 107, 93, 0.24) 45%,
+    transparent 72%
+  );
+  animation: breathe 10s ease-in-out infinite;
+}
+
+.cardGlowWarm {
+  right: 4%;
+  bottom: 2%;
+  width: min(42vw, 320px);
+  height: min(42vw, 320px);
+  background: radial-gradient(circle, rgba(194, 122, 20, 0.22), transparent 70%);
+  animation: breathe 13s ease-in-out infinite 1.5s;
+}
+
+/* ─── Frosted glass card ─── */
 .glassCard {
-  background: #FAFAF8;
-  border: 1px solid #DAD8D3;
-  box-shadow: 0 1px 3px rgba(27, 42, 38, 0.04), 0 8px 24px rgba(27, 42, 38, 0.06);
-  border-radius: 12px;
+  position: relative;
+  background: linear-gradient(
+    140deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(250, 250, 248, 0.58) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.25),
+    0 30px 70px -28px rgba(13, 107, 93, 0.35),
+    0 12px 30px -16px rgba(27, 42, 38, 0.22);
 }
 
-/* ─── Form animations ─── */
-.formContainer {
-  animation: slideInUp 0.5s ease-out 0.15s both;
+/* Opaque fallback when backdrop-filter is unsupported. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glassCard {
+    background: var(--color-surface);
+    border-color: var(--color-border-light);
+  }
 }
 
-.inputGroup {
-  animation: slideInUp 0.4s ease-out both;
-}
-
-.inputGroup:nth-child(1) { animation-delay: 0.25s; }
-.inputGroup:nth-child(2) { animation-delay: 0.35s; }
-
-/* ─── Input styling ─── */
+/* ─── Inputs ─── */
 .inputField {
-  transition: all 0.2s ease;
-  border: 1.5px solid #DAD8D3;
+  border: 1px solid var(--color-border);
+  background-color: #fff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .inputField:focus {
-  border-color: #0D6B5D;
-  box-shadow: 0 0 0 3px rgba(13, 107, 93, 0.08);
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(13, 107, 93, 0.14);
 }
 
-/* ─── Button ─── */
+.inputField:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ─── Submit button ─── */
 .submitBtn {
   position: relative;
   overflow: hidden;
-  transition: all 0.2s ease;
+  background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 12px 28px -14px rgba(13, 107, 93, 0.65);
+  transition: box-shadow 0.25s ease, filter 0.25s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px rgba(13, 107, 93, 0.25);
-}
-
-.submitBtn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.submitBtn::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  transition: width 0.4s ease, height 0.4s ease;
-}
-
-.submitBtn:active::after {
-  width: 300px;
-  height: 300px;
+  filter: brightness(1.05);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 18px 36px -14px rgba(13, 107, 93, 0.7);
 }
 
 /* ─── Spinner ─── */
 .spinner {
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-top-color: white;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
   border-radius: 50%;
-  animation: spin 0.6s linear infinite;
+  animation: spin 0.65s linear infinite;
 }
 
-/* ─── Error shake ─── */
+/* ─── Error shake (entrance handled by AnimatePresence in page.tsx) ─── */
 .shake {
-  animation: shake 0.4s ease-in-out;
+  animation: shake 0.42s ease-in-out;
 }
 
-/* ─── Trust badge ─── */
+/* ─── Trust badge pulse ─── */
 .trustBadge {
   position: relative;
 }
 
 .trustBadge::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -2px;
   border-radius: inherit;
-  border: 1px solid rgba(11, 158, 107, 0.25);
-  animation: pulseRing 2.5s ease-out infinite;
-}
-
-/* ─── Left panel text ─── */
-.brandTitle {
-  animation: slideInLeft 0.6s ease-out 0.1s both;
-}
-
-.brandTagline {
-  animation: slideInLeft 0.6s ease-out 0.2s both;
-}
-
-.featureItem {
-  animation: slideInLeft 0.5s ease-out both;
-}
-
-.featureItem:nth-child(1) { animation-delay: 0.3s; }
-.featureItem:nth-child(2) { animation-delay: 0.4s; }
-.featureItem:nth-child(3) { animation-delay: 0.5s; }
-
-@media (max-width: 1023px) {
-  .leftPanel {
-    display: none;
-  }
+  border: 1px solid rgba(11, 158, 107, 0.28);
+  pointer-events: none;
+  animation: pulseRing 2.6s ease-out infinite;
 }
