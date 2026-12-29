@@ -11,8 +11,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { Plus } from "lucide-react";
 
 const inputClass =
-  "w-full px-3 py-2 rounded-xl border border-border bg-surface text-sm text-on-surface placeholder:text-on-neutral/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all";
-const labelClass = "block text-sm font-medium text-on-neutral mb-1.5";
+  "w-full rounded-2xl border border-white/70 bg-white/55 px-4 py-2.5 text-sm text-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] placeholder:text-on-neutral focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all";
+const labelClass = "mb-1.5 block text-[13px] font-semibold text-on-surface";
 
 export default function PatientsPage() {
   const { user } = useAuth();
@@ -123,7 +123,7 @@ export default function PatientsPage() {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Patients</h1>
+            <h1 className="font-display text-[30px] font-bold leading-tight tracking-[-0.03em] text-on-surface md:text-[34px]">Patients</h1>
             <p className="text-sm text-on-neutral mt-1">Manage patient records and profiles</p>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-auto">
@@ -132,7 +132,7 @@ export default function PatientsPage() {
               placeholder="Search patients..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="px-4 py-2 rounded-xl border border-border bg-surface text-sm text-on-surface placeholder:text-on-neutral/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all w-full sm:w-64"
+              className="w-full rounded-full border border-white/70 bg-white/60 px-4 py-2.5 text-sm text-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] placeholder:text-on-neutral focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all sm:w-64"
             />
             {canAdd && (
               <motion.button
@@ -141,7 +141,7 @@ export default function PatientsPage() {
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.15 }}
                 onClick={() => setIsOpen(true)}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold shadow-card hover:bg-primary/90 hover:shadow-card-hover transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_23px_-12px_rgba(10,50,42,0.6)] transition-all hover:bg-primary/90 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_16px_28px_-14px_rgba(10,50,42,0.7)]"
               >
                 <Plus size={16} />
                 Add Patient
@@ -180,7 +180,7 @@ export default function PatientsPage() {
         >
           <div className="space-y-4">
             {error && (
-              <p className="p-3 rounded-xl bg-danger-tint text-danger-text text-sm font-medium">
+              <p className="rounded-2xl border border-danger/20 bg-danger-tint px-4 py-3 text-sm font-medium text-danger-text">
                 {error}
               </p>
             )}

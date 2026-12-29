@@ -38,8 +38,8 @@ export default function StatCard({
   label,
   value,
   icon: Icon,
-  iconBg = "bg-accent-tint",
-  iconColor = "text-accent",
+  iconBg = "bg-white/55",
+  iconColor = "text-primary",
   trend,
   delay = 0,
 }: StatCardProps) {
@@ -51,24 +51,29 @@ export default function StatCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay: delay / 1000, ease: EASE_OUT_EXPO }}
       whileHover={{ y: -3, transition: { duration: 0.2, ease: EASE_OUT_EXPO } }}
-      className="group relative h-full overflow-hidden rounded-xl border border-border-light bg-surface p-5 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-primary/20 hover:shadow-card-hover"
+      className="group relative h-full overflow-hidden rounded-[24px] border border-white/60 bg-white/62 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_26px_-18px_rgba(13,46,36,0.3)] backdrop-blur-[22px] backdrop-saturate-[1.55] transition-shadow duration-300 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_24px_44px_-22px_rgba(13,46,36,0.38)]"
     >
-      {/* Soft accent that blooms on hover, kept behind the content. */}
+      {/* Specular sheen, matching .glass-sheen in globals.css. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-primary/[0.06] opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(135deg,rgba(255,255,255,0.55),transparent_38%)] opacity-70"
+      />
+      {/* Soft coral that blooms on hover, kept behind the content. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -right-10 -top-12 h-28 w-28 rounded-full bg-coral/15 opacity-0 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
       />
 
       <div className="relative flex items-start justify-between gap-3">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${iconBg} ring-1 ring-inset ring-border/60 transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${iconBg} shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] ring-1 ring-white/70 transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105`}
         >
           <Icon size={18} className={iconColor} aria-hidden />
         </div>
 
         {trend && (
           <div
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${
               trend.positive
                 ? "bg-success-tint text-success-text"
                 : "bg-danger-tint text-danger-text"
@@ -84,7 +89,7 @@ export default function StatCard({
         )}
       </div>
 
-      <p className="relative mt-4 text-[28px] font-semibold leading-none tracking-tight text-on-surface tabular-nums">
+      <p className="font-display relative mt-5 bg-[linear-gradient(180deg,#0f3b32,#2d7c67)] bg-clip-text text-[34px] font-bold leading-none tracking-[-0.03em] text-transparent tabular-nums">
         {numericValue !== null ? (
           <NumberFlow
             value={numericValue}
@@ -95,7 +100,7 @@ export default function StatCard({
           value
         )}
       </p>
-      <p className="relative mt-1.5 text-sm text-on-neutral">{label}</p>
+      <p className="relative mt-2 text-[13px] text-on-neutral">{label}</p>
     </motion.div>
   );
 }

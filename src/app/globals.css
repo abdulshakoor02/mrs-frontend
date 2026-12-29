@@ -1,85 +1,112 @@
 @import "tailwindcss";
 
 @theme {
-  /* ─── Brand colors ─── */
-  --color-primary: #0D6B5D;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #5B6B7A;
-  --color-accent: #0F8B6D;
-  --color-accent-foreground: #ffffff;
-  --color-tertiary: #3B82A4;
-  --color-tertiary-foreground: #ffffff;
+  /* ─── Brand colors (Glass Studio) ─── */
+  --color-primary: #14574a;
+  --color-primary-foreground: #f4fbf7;
+  --color-secondary: #5c706a;
+  --color-accent: #3f8f7b;
+  --color-accent-foreground: #f4fbf7;
+  --color-tertiary: #2d7c67;
+  --color-tertiary-foreground: #f4fbf7;
+  --color-coral: #d97848;
+  --color-coral-tint: #f6e4d5;
+  --color-coral-text: #a35026;
 
   /* ─── Semantic colors ─── */
-  --color-success: #0B9E6B;
-  --color-warning: #C27A14;
-  --color-danger: #C44040;
+  --color-success: #1f7a55;
+  --color-warning: #b7791f;
+  --color-danger: #b4483a;
 
   /* ─── Surfaces ─── */
-  --color-surface: #FAFAF8;
-  --color-neutral: #F3F2EE;
-  --color-on-surface: #1B2A26;
-  --color-on-neutral: #5B6B7A;
+  --color-surface: rgba(255, 255, 255, 0.62);
+  --color-surface-solid: #ffffff;
+  --color-neutral: #e7efe8;
+  --color-on-surface: #10231e;
+  --color-on-neutral: #5c706a;
 
   /* ─── Borders ─── */
-  --color-border: #DAD8D3;
-  --color-border-light: #EAE8E3;
+  --color-border: rgba(20, 58, 49, 0.1);
+  --color-border-light: rgba(20, 58, 49, 0.07);
+  --color-line-strong: rgba(20, 58, 49, 0.18);
 
   /* ─── Status background tints ─── */
-  --color-success-tint: #DFF4EC;
-  --color-warning-tint: #FDF2E0;
-  --color-accent-tint: #DFF4EC;
-  --color-danger-tint: #FBEAEA;
+  --color-success-tint: rgba(31, 122, 85, 0.14);
+  --color-warning-tint: rgba(200, 141, 36, 0.16);
+  --color-accent-tint: rgba(31, 110, 92, 0.12);
+  --color-danger-tint: rgba(190, 74, 62, 0.13);
 
   /* ─── Status text ─── */
-  --color-success-text: #067A4F;
-  --color-warning-text: #9B5E0E;
-  --color-danger-text: #A13030;
+  --color-success-text: #176b47;
+  --color-warning-text: #7d5510;
+  --color-danger-text: #97372d;
+  --color-warn-ink: #7d5510;
+  --color-info-ink: #245c8a;
+  --color-violet-ink: #553d90;
 
   /* ─── Sidebar ─── */
-  --color-sidebar-bg: #F5F4F0;
-  --color-sidebar-text: #506358;
-  --color-sidebar-active: #E6F0EB;
-  --color-sidebar-active-text: #0D6B5D;
-  --color-sidebar-hover: #ECEAE5;
+  --color-sidebar-bg: rgba(255, 255, 255, 0.5);
+  --color-sidebar-text: #5c706a;
+  --color-sidebar-active: #14574a;
+  --color-sidebar-active-text: #f4fbf7;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.55);
 
   /* ─── Elevation ─── */
-  --shadow-card: 0 1px 2px rgba(27, 42, 38, 0.04), 0 1px 3px rgba(27, 42, 38, 0.05);
-  --shadow-card-hover: 0 4px 8px -2px rgba(27, 42, 38, 0.06), 0 16px 32px -12px rgba(27, 42, 38, 0.14);
-  --shadow-float: 0 12px 40px -12px rgba(13, 107, 93, 0.28);
-  --shadow-glow: 0 0 0 1px rgba(13, 107, 93, 0.08), 0 8px 30px -8px rgba(13, 107, 93, 0.22);
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 26px -18px rgba(13, 46, 36, 0.3);
+  --shadow-card-hover: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 24px 44px -22px rgba(13, 46, 36, 0.38);
+  --shadow-float: 0 44px 90px -30px rgba(8, 34, 28, 0.45), 0 12px 28px -14px rgba(8, 34, 28, 0.25);
+  --shadow-glow: 0 8px 18px -8px rgba(20, 87, 74, 0.65);
+  --shadow-pill: 0 10px 23px -12px rgba(10, 50, 42, 0.6);
 
   /* ─── Motion ─── */
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 :root {
   /* ─── Glass surfaces ─── */
-  --glass-bg: rgba(250, 250, 248, 0.72);
-  --glass-bg-strong: rgba(250, 250, 248, 0.86);
-  --glass-border: rgba(255, 255, 255, 0.55);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-blur: 20px;
-  --glass-saturate: 180%;
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-soft: rgba(255, 255, 255, 0.42);
+  --glass-border: rgba(255, 255, 255, 0.62);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-blur: 22px;
+  --glass-saturate: 155%;
+  --glass-blur-chrome: 26px;
+  --glass-saturate-chrome: 165%;
+
+  /* ─── Aurora field ─── */
+  --aurora-1: #a9d6c0;
+  --aurora-2: #a9c6df;
+  --aurora-3: #e8d8a8;
+  --aurora-4: #cfe7d8;
+
+  /* ─── Board ─── */
+  --board-col-bg: rgba(255, 255, 255, 0.34);
+  --board-chip-bg: rgba(255, 255, 255, 0.68);
 }
 
 body {
-  background: var(--color-neutral);
+  background-color: var(--color-neutral);
   color: var(--color-on-surface);
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Ambient app backdrop (gives glass something to blur) ─── */
+.font-display {
+  font-family: var(--font-display, "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+/* ─── Ambient app backdrop: the Liquid Glass aurora ─── */
 .app-ambient-bg {
   background-color: var(--color-neutral);
   background-image:
-    radial-gradient(60% 55% at 8% 0%, rgba(13, 107, 93, 0.10), transparent 70%),
-    radial-gradient(50% 45% at 96% 8%, rgba(59, 130, 164, 0.10), transparent 70%),
-    radial-gradient(45% 50% at 55% 100%, rgba(194, 122, 20, 0.06), transparent 70%);
+    radial-gradient(42% 46% at 8% 4%, var(--aurora-1) 0%, transparent 70%),
+    radial-gradient(46% 52% at 92% 8%, var(--aurora-2) 0%, transparent 70%),
+    radial-gradient(52% 58% at 55% 100%, var(--aurora-3) 0%, transparent 70%),
+    radial-gradient(40% 40% at 22% 70%, var(--aurora-4) 0%, transparent 72%);
   background-attachment: fixed;
 }
 
@@ -91,21 +118,44 @@ body {
   border: 1px solid var(--glass-border);
   box-shadow:
     inset 0 1px 0 0 var(--glass-highlight),
-    0 8px 32px -12px rgba(27, 42, 38, 0.18);
+    0 10px 26px -18px rgba(13, 46, 36, 0.3);
 }
 
 .glass-chrome {
   background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  backdrop-filter: blur(16px) saturate(160%);
-  border-color: rgba(218, 216, 211, 0.7);
+  -webkit-backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate-chrome));
+  backdrop-filter: blur(var(--glass-blur-chrome)) saturate(var(--glass-saturate-chrome));
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
-/* Browsers without backdrop-filter get an opaque, still-legible surface. */
+/* Soft glass for list/card surfaces that sit on the aurora */
+.glass-card {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    0 10px 26px -18px rgba(13, 46, 36, 0.3);
+}
+
+/* Specular sheen used on KPI cards and appointment chips */
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 38%);
+  opacity: 0.7;
+}
+
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-panel,
-  .glass-chrome {
-    background: var(--color-surface);
+  .glass-chrome,
+  .glass-card {
+    background: var(--color-surface-solid);
   }
 }
 
@@ -113,7 +163,7 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar {
@@ -124,11 +174,11 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C5C0B8;
+  background: rgba(20, 87, 74, 0.25);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A0988D;
+  background: rgba(20, 87, 74, 0.4);
 }
 
 /* ─── Reduced motion ─── */

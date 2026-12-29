@@ -71,7 +71,7 @@ export default function DashboardLayout({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="fixed inset-0 z-40 bg-on-surface/25 lg:hidden"
+            className="fixed inset-0 z-40 bg-on-surface/30 backdrop-blur-sm lg:hidden"
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
@@ -87,7 +87,7 @@ export default function DashboardLayout({
 
       <div
         className={`min-w-0 flex-1 transition-[margin-left] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          sidebarCollapsed ? "lg:ml-[68px]" : "lg:ml-[248px]"
+          sidebarCollapsed ? "lg:ml-[80px]" : "lg:ml-[260px]"
         }`}
       >
         <Topbar>
@@ -97,13 +97,13 @@ export default function DashboardLayout({
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.94 }}
             transition={{ type: "spring", stiffness: 500, damping: 30 }}
-            className="flex h-9 w-9 items-center justify-center rounded-xl text-on-surface transition-colors hover:bg-on-surface/5 lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-surface lg:hidden"
             aria-label="Open menu"
           >
             <Menu size={18} />
           </motion.button>
         </Topbar>
-        <main className="max-w-[1440px] p-4 md:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1440px] p-4 md:p-6 lg:p-8">
           <ErrorBoundary>
             {children}
           </ErrorBoundary>

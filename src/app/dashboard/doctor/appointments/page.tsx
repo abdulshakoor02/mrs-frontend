@@ -7,6 +7,8 @@ import DataTable from "@/components/DataTable";
 import Modal from "@/components/Modal";
 import { PageTransition, Reveal } from "@/components/motion";
 import { Appointment, DoctorProfile, Patient } from "@/types";
+import AppointmentBoard from "@/components/dashboard/AppointmentBoard";
+import { normalizeAppointmentView } from "@/lib/appointment-view";
 import { useAuth } from "@/hooks/useAuth";
 import { Plus } from "lucide-react";
 
@@ -43,6 +45,10 @@ export default function AppointmentsPage() {
     reason: "",
   });
 
+  const [boardView, setBoardView] = useState(false);
+  const [doctorsAll, setDoctorsAll] = useState<DoctorProfile[]>([]);
+  const [patientsAll, setPatientsAll] = useState<Patient[]>([]);
+
   const fetchAppointments = () => {
     api.get(`/appointments?page=${page}&limit=20`).then((res) => {
       setAppointments(res.data.data || []);
@@ -52,6 +58,16 @@ export default function AppointmentsPage() {
       setTotal(0);
     });
   };
+
+  // Board needs patient/doctor names for the cards; fetch the lookups once on
+  // mount so the first board render already has names (the dashboard uses the
+  // same cached requests from src/lib/dashboard.ts).
+  useEffect(() => {
+    api.get("/doctors?limit=100").then((r) => setDoctorsAll(r.data.data || [])).catch(() => {});
+    if (user?.role !== "patient") {
+      api.get("/patients?limit=100").then((r) => setPatientsAll(r.data.data || [])).catch(() => {});
+    }
+  }, [user]);
 
   useEffect(() => {
     fetchAppointments();
@@ -125,18 +141,57 @@ export default function AppointmentsPage() {
             <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Appointments</h1>
             <p className="text-sm text-on-neutral mt-1">Schedule and manage patient visits</p>
           </div>
-          <motion.button
-            type="button"
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.15 }}
-            onClick={() => setIsOpen(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold shadow-card hover:bg-primary/90 hover:shadow-card-hover transition-all self-start sm:self-auto"
-          >
-            <Plus size={16} />
-            Book Appointment
-          </motion.button>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <div className="inline-flex rounded-full border border-white/60 bg-white/50 p-1 backdrop-blur-xl">
+              <button
+                type="button"
+                onClick={() => setBoardView(false)}
+                aria-pressed={!boardView}
+                className={`h-8 rounded-full px-3 text-xs font-semibold transition-colors ${
+                  !boardView ? "bg-primary text-primary-foreground" : "text-on-neutral hover:text-on-surface"
+                }`}
+              >
+                List
+              </button>
+              <button
+                type="button"
+                onClick={() => setBoardView(true)}
+                aria-pressed={boardView}
+                className={`h-8 rounded-full px-3 text-xs font-semibold transition-colors ${
+                  boardView ? "bg-primary text-primary-foreground" : "text-on-neutral hover:text-on-surface"
+                }`}
+              >
+                Board
+              </button>
+            </div>
+            <motion.button
+              type="button"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ duration: 0.15 }}
+              onClick={() => setIsOpen(true)}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-glow transition-all hover:bg-primary/90"
+            >
+              <Plus size={16} />
+              Book Appointment
+            </motion.button>
+          </div>
         </div>
+        {boardView ? (
+          <Reveal>
+            <AppointmentBoard
+              appointments={appointments.map((a) =>
+                normalizeAppointmentView(a, patientsAll, doctorsAll)
+              )}
+              onAppointmentChange={(updated) =>
+                setAppointments((prev) =>
+                  prev.map((a) => (a.id === updated.id ? { ...a, status: updated.status } : a))
+                )
+              }
+              showDate
+            />
+          </Reveal>
+        ) : (
         <Reveal>
           <DataTable
             columns={[
@@ -160,6 +215,7 @@ export default function AppointmentsPage() {
             onPageChange={setPage}
           />
         </Reveal>
+        )}
         <Modal
           isOpen={isOpen}
           onClose={() => { setIsOpen(false); setError(""); }}
