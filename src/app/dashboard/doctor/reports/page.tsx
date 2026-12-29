@@ -17,7 +17,7 @@ const typeColors: Record<string, string> = {
   prescription: "bg-success-tint text-success-text",
   discharge: "bg-danger-tint text-danger-text",
   referral: "bg-accent-tint text-primary",
-  other: "bg-neutral text-on-neutral",
+  other: "bg-white/55 text-on-neutral",
 };
 
 const reportTypes = [
@@ -30,7 +30,7 @@ const reportTypes = [
 ];
 
 const fieldClass =
-  "w-full px-4 py-2.5 rounded-xl border border-border bg-surface text-sm text-on-surface placeholder:text-on-neutral/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all";
+  "w-full rounded-2xl border border-white/70 bg-white/55 px-4 py-2.5 text-sm text-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] placeholder:text-on-neutral focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all";
 
 export default function ReportsPage() {
   const { user } = useAuth();
@@ -129,7 +129,7 @@ export default function ReportsPage() {
         {/* Page header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Reports</h1>
+            <h1 className="font-display text-[30px] font-bold leading-tight tracking-[-0.03em] text-on-surface md:text-[34px]">Reports</h1>
             <p className="text-sm text-on-neutral mt-1">Manage medical reports and documents</p>
           </div>
           {canAdd && (
@@ -139,7 +139,7 @@ export default function ReportsPage() {
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.15 }}
               onClick={() => setIsOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl text-sm font-semibold hover:bg-primary/90 transition-all duration-200 shadow-card hover:shadow-card-hover"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_23px_-12px_rgba(10,50,42,0.6)] transition-all duration-200 hover:bg-primary/90 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_16px_28px_-14px_rgba(10,50,42,0.7)]"
             >
               <Plus size={18} />
               Add Report
@@ -156,7 +156,7 @@ export default function ReportsPage() {
                   key: "type",
                   header: "Type",
                   render: (row) => (
-                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${typeColors[row.type] || "bg-neutral text-on-neutral"}`}>
+                    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold capitalize ${typeColors[row.type] || "bg-white/55 text-on-neutral"}`}>
                       {row.type}
                     </span>
                   ),
@@ -194,7 +194,7 @@ export default function ReportsPage() {
         <Modal isOpen={isOpen} onClose={() => { setIsOpen(false); resetForm(); }} title="Add Report" maxWidth="max-w-xl">
           <form onSubmit={handleSubmit} className="space-y-4">
             {formError && (
-              <div className="p-3 rounded-xl bg-danger-tint border border-danger/20 text-danger-text text-sm font-medium">
+              <div className="rounded-2xl border border-danger/20 bg-danger-tint px-4 py-3 text-sm font-medium text-danger-text">
                 {formError}
               </div>
             )}
@@ -295,14 +295,14 @@ export default function ReportsPage() {
               <button
                 type="button"
                 onClick={() => { setIsOpen(false); resetForm(); }}
-                className="px-5 py-2.5 rounded-xl border border-border text-sm font-semibold text-on-surface hover:bg-neutral transition-all"
+                className="rounded-full border border-white/70 bg-white/55 px-5 py-2.5 text-sm font-semibold text-on-surface transition-all hover:bg-white/85"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-all disabled:opacity-50 shadow-card"
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_23px_-12px_rgba(10,50,42,0.6)] transition-all hover:bg-primary/90 disabled:opacity-50"
               >
                 {submitting ? "Creating..." : "Create Report"}
               </button>

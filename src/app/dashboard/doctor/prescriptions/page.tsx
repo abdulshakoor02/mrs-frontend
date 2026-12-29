@@ -11,8 +11,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { Plus, Trash2 } from "lucide-react";
 
 const inputClass =
-  "w-full px-3 py-2 rounded-xl border border-border bg-surface text-sm text-on-surface placeholder:text-on-neutral/60 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary transition-all disabled:opacity-50 disabled:cursor-not-allowed";
-const labelClass = "block text-sm font-medium text-on-neutral mb-1.5";
+  "w-full rounded-2xl border border-white/70 bg-white/55 px-4 py-2.5 text-sm text-on-surface shadow-[inset_0_1px_0_rgba(255,255,255,0.75)] placeholder:text-on-neutral focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/25 transition-all disabled:cursor-not-allowed disabled:opacity-50";
+const labelClass = "mb-1.5 block text-[13px] font-semibold text-on-surface";
 
 export default function PrescriptionsPage() {
   const { user } = useAuth();
@@ -142,7 +142,7 @@ export default function PrescriptionsPage() {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl md:text-3xl font-semibold text-on-surface tracking-tight">Prescriptions</h1>
+            <h1 className="font-display text-[30px] font-bold leading-tight tracking-[-0.03em] text-on-surface md:text-[34px]">Prescriptions</h1>
             <p className="text-sm text-on-neutral mt-1">Create and review patient prescriptions</p>
           </div>
           {canAdd && (
@@ -152,7 +152,7 @@ export default function PrescriptionsPage() {
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.15 }}
               onClick={() => setIsOpen(true)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-primary text-white text-sm font-semibold shadow-card hover:bg-primary/90 hover:shadow-card-hover transition-all self-start sm:self-auto"
+              className="inline-flex items-center justify-center gap-2 self-start rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_23px_-12px_rgba(10,50,42,0.6)] transition-all hover:bg-primary/90 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_16px_28px_-14px_rgba(10,50,42,0.7)] sm:self-auto"
             >
               <Plus size={16} />
               Add Prescription
@@ -192,7 +192,7 @@ export default function PrescriptionsPage() {
         >
           <div className="space-y-4">
             {error && (
-              <p className="p-3 rounded-xl bg-danger-tint text-danger-text text-sm font-medium">
+              <p className="rounded-2xl border border-danger/20 bg-danger-tint px-4 py-3 text-sm font-medium text-danger-text">
                 {error}
               </p>
             )}
@@ -240,26 +240,26 @@ export default function PrescriptionsPage() {
               <div className="space-y-2">
                 {form.medications.map((med, idx) => (
                   <div key={idx} className="grid grid-cols-12 gap-2 items-end">
-                    <div className="col-span-3">
+                    <div className="col-span-12 sm:col-span-3">
                       <input placeholder="Name" value={med.name} onChange={(e) => handleMedChange(idx, "name", e.target.value)} className={inputClass} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-6 sm:col-span-2">
                       <input placeholder="Dosage" value={med.dosage} onChange={(e) => handleMedChange(idx, "dosage", e.target.value)} className={inputClass} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-6 sm:col-span-2">
                       <input placeholder="Frequency" value={med.frequency} onChange={(e) => handleMedChange(idx, "frequency", e.target.value)} className={inputClass} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-6 sm:col-span-2">
                       <input placeholder="Duration" value={med.duration} onChange={(e) => handleMedChange(idx, "duration", e.target.value)} className={inputClass} />
                     </div>
-                    <div className="col-span-2">
+                    <div className="col-span-6 sm:col-span-2">
                       <input placeholder="Notes" value={med.notes} onChange={(e) => handleMedChange(idx, "notes", e.target.value)} className={inputClass} />
                     </div>
-                    <div className="col-span-1">
+                    <div className="col-span-12 flex justify-end sm:col-span-1">
                       <button
                         type="button"
                         onClick={() => removeMed(idx)}
-                        className="p-2 text-danger hover:bg-danger-tint rounded-xl transition-colors"
+                        className="grid h-9 w-9 place-items-center rounded-full text-danger transition-colors hover:bg-danger-tint"
                         title="Remove medication"
                       >
                         <Trash2 size={16} />

@@ -60,18 +60,33 @@ const formItem: Variants = {
   },
 };
 
+/**
+ * Glass Studio medical illustration — the same composition as before but
+ * recoloured for the light aurora: ink line work, milky glass fills and a
+ * single coral accent on the doctor's badge.
+ */
 function MedicalIllustration() {
   return (
     <svg
       viewBox="0 0 480 400"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="w-full h-auto relative z-10"
+      className="relative z-10 h-auto w-full"
+      aria-hidden="true"
     >
       {/* Hospital building */}
       <g className={styles.floatIcon}>
-        <rect x="140" y="80" width="200" height="240" rx="12" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-        <rect x="152" y="92" width="176" height="216" rx="8" fill="rgba(255,255,255,0.03)" />
+        <rect
+          x="140"
+          y="80"
+          width="200"
+          height="240"
+          rx="18"
+          fill="rgba(255,255,255,0.5)"
+          stroke="rgba(20,58,49,0.18)"
+          strokeWidth="1.5"
+        />
+        <rect x="152" y="92" width="176" height="216" rx="14" fill="rgba(255,255,255,0.35)" />
         {[0, 1, 2].map((row) =>
           [0, 1, 2, 3].map((col) => (
             <rect
@@ -80,50 +95,71 @@ function MedicalIllustration() {
               y={112 + row * 52}
               width="26"
               height="32"
-              rx="3"
-              fill="rgba(255,255,255,0.12)"
-              stroke="rgba(255,255,255,0.08)"
+              rx="5"
+              fill="rgba(255,255,255,0.78)"
+              stroke="rgba(20,87,74,0.14)"
               strokeWidth="1"
             />
           ))
         )}
-        <rect x="212" y="262" width="56" height="58" rx="6" fill="rgba(255,255,255,0.04)" />
-        <rect x="222" y="270" width="36" height="50" rx="3" fill="rgba(15, 139, 109, 0.5)" />
+        <rect x="212" y="262" width="56" height="58" rx="8" fill="rgba(255,255,255,0.4)" />
+        <rect x="222" y="270" width="36" height="50" rx="4" fill="rgba(20,87,74,0.55)" />
         {/* Cross */}
-        <rect x="225" y="42" width="30" height="8" rx="2" fill="#A3D9C8" />
-        <rect x="236" y="31" width="8" height="30" rx="2" fill="#A3D9C8" />
+        <rect x="225" y="42" width="30" height="8" rx="4" fill="#3f8f7b" />
+        <rect x="236" y="31" width="8" height="30" rx="4" fill="#3f8f7b" />
       </g>
 
       {/* Doctor figure */}
       <g className={styles.floatIcon2}>
-        <circle cx="360" cy="158" r="26" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-        <circle cx="360" cy="150" r="11" fill="rgba(255,255,255,0.18)" />
-        <path d="M340 182 Q360 168 380 182 L380 218 Q360 213 340 218 Z" fill="rgba(13, 107, 93, 0.4)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.5" />
-        <rect x="351" y="174" width="18" height="6" rx="2" fill="#C44A4A" />
-        <rect x="356" y="178" width="8" height="38" rx="3" fill="rgba(255,255,255,0.12)" />
+        <circle
+          cx="360"
+          cy="158"
+          r="26"
+          fill="rgba(255,255,255,0.5)"
+          stroke="rgba(20,58,49,0.18)"
+          strokeWidth="1.5"
+        />
+        <circle cx="360" cy="150" r="11" fill="rgba(20,87,74,0.28)" />
+        <path
+          d="M340 182 Q360 168 380 182 L380 218 Q360 213 340 218 Z"
+          fill="rgba(63,143,123,0.32)"
+          stroke="rgba(20,87,74,0.22)"
+          strokeWidth="1.2"
+        />
+        <rect x="351" y="174" width="18" height="6" rx="3" fill="#d97848" />
+        <rect x="356" y="178" width="8" height="38" rx="4" fill="rgba(255,255,255,0.75)" />
       </g>
 
       {/* Clipboard */}
       <g className={styles.floatIcon3}>
-        <rect x="60" y="140" width="80" height="100" rx="8" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.2)" strokeWidth="2" />
-        <rect x="55" y="130" width="90" height="14" rx="4" fill="rgba(255,255,255,0.15)" />
-        <line x1="75" y1="165" x2="125" y2="165" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="75" y1="180" x2="115" y2="180" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="75" y1="195" x2="120" y2="195" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" />
-        <line x1="75" y1="210" x2="105" y2="210" stroke="rgba(255,255,255,0.5)" strokeWidth="2" strokeLinecap="round" />
-        <circle cx="85" cy="238" r="9" fill="rgba(15, 139, 109, 0.7)" />
+        <rect
+          x="60"
+          y="140"
+          width="80"
+          height="100"
+          rx="12"
+          fill="rgba(255,255,255,0.5)"
+          stroke="rgba(20,58,49,0.18)"
+          strokeWidth="1.5"
+        />
+        <rect x="55" y="130" width="90" height="14" rx="7" fill="rgba(255,255,255,0.85)" />
+        <line x1="75" y1="165" x2="125" y2="165" stroke="rgba(20,58,49,0.35)" strokeWidth="2" strokeLinecap="round" />
+        <line x1="75" y1="180" x2="115" y2="180" stroke="rgba(20,58,49,0.35)" strokeWidth="2" strokeLinecap="round" />
+        <line x1="75" y1="195" x2="120" y2="195" stroke="rgba(20,58,49,0.35)" strokeWidth="2" strokeLinecap="round" />
+        <line x1="75" y1="210" x2="105" y2="210" stroke="rgba(20,58,49,0.35)" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="85" cy="238" r="9" fill="rgba(20,87,74,0.85)" />
         <path d="M81 238 L84 241 L89 234" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </g>
 
       {/* ECG line */}
       <path
         d="M40 320 L100 320 L115 280 L130 360 L145 300 L160 320 L440 320"
-        stroke="#A3D9C8"
-        strokeWidth="3"
+        stroke="#3f8f7b"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
         fill="none"
-        opacity="0.7"
+        opacity="0.65"
       />
     </svg>
   );
@@ -155,7 +191,7 @@ export default function LoginPage() {
       <div className={`${styles.orb} ${styles.orb2}`} aria-hidden="true" />
       <div className={`${styles.orb} ${styles.orb3}`} aria-hidden="true" />
 
-      {/* ─── LEFT PANEL ─── */}
+      {/* ─── LEFT PANEL — aurora world behind a glass sheet ─── */}
       <div className={`${styles.leftPanel} hidden lg:flex lg:w-1/2 xl:w-[52%]`}>
         <motion.div
           className="relative z-10 w-full max-w-lg"
@@ -163,15 +199,15 @@ export default function LoginPage() {
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={brandItem} className="mb-6 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 shadow-lg shadow-black/10 backdrop-blur-md">
-              <HeartPulse className="h-6 w-6 text-emerald-300" />
+          <motion.div variants={brandItem} className="mb-7 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow">
+              <HeartPulse className="h-6 w-6" aria-hidden />
             </div>
             <div>
-              <h1 className="text-3xl font-semibold tracking-tight text-white">
+              <h1 className="font-display text-4xl font-bold leading-none tracking-tight text-on-surface">
                 MRS
               </h1>
-              <p className="text-sm font-medium text-white/70">
+              <p className="mt-1 text-sm font-medium text-[#445a54]">
                 Medical Records System
               </p>
             </div>
@@ -179,15 +215,15 @@ export default function LoginPage() {
 
           <motion.h2
             variants={brandItem}
-            className="mb-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white xl:text-5xl"
+            className="font-display mb-4 text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-on-surface xl:text-[52px]"
           >
             Precision
             <br />
-            <span className="text-emerald-300">Clinical</span> Management
+            <span className="text-coral-text">Clinical</span> Management
           </motion.h2>
           <motion.p
             variants={brandItem}
-            className="mb-8 max-w-md text-lg leading-relaxed text-white/75"
+            className="mb-8 max-w-md text-lg leading-relaxed text-[#445a54]"
           >
             Streamline patient records, appointments, and clinical workflows
             with a modern medical platform.
@@ -197,7 +233,7 @@ export default function LoginPage() {
             variants={brandItem}
             className={`${styles.illustrationWrap} relative`}
           >
-            <div className="absolute inset-[-20px] rounded-2xl border border-white/10 bg-white/[0.04]" />
+            <div className="absolute inset-[-18px] rounded-[28px] border border-white/55 bg-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-md" />
             <MedicalIllustration />
           </motion.div>
 
@@ -213,10 +249,10 @@ export default function LoginPage() {
               <motion.div
                 key={feat.label}
                 variants={tileItem}
-                className="flex flex-col items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] p-3.5 backdrop-blur-sm"
+                className="flex flex-col items-center gap-2 rounded-2xl border border-white/60 bg-white/45 p-3.5 shadow-card backdrop-blur-md"
               >
-                <feat.icon className="h-5 w-5 text-emerald-300" />
-                <span className="text-xs font-medium text-white/80">
+                <feat.icon className="h-5 w-5 text-primary" aria-hidden />
+                <span className="text-xs font-medium text-on-surface">
                   {feat.label}
                 </span>
               </motion.div>
@@ -225,7 +261,7 @@ export default function LoginPage() {
         </motion.div>
       </div>
 
-      {/* ─── RIGHT PANEL ─── */}
+      {/* ─── RIGHT PANEL — glass form card ─── */}
       <div className="relative z-10 flex flex-1 items-center justify-center overflow-hidden p-5 sm:p-8 lg:p-12">
         <div aria-hidden="true" className={styles.cardGlow} />
         <div aria-hidden="true" className={styles.cardGlowWarm} />
@@ -238,24 +274,24 @@ export default function LoginPage() {
         >
           {/* Mobile brand header */}
           <div className="mb-7 flex items-center gap-3 lg:hidden">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
-              <HeartPulse className="h-6 w-6" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-glow">
+              <HeartPulse className="h-6 w-6" aria-hidden />
             </div>
             <div>
-              <h1 className="text-xl font-semibold tracking-tight text-on-surface">
+              <h1 className="font-display text-xl font-bold tracking-tight text-on-surface">
                 MRS
               </h1>
-              <p className="text-xs font-medium text-on-neutral">
+              <p className="text-xs font-medium text-[#4a5f59]">
                 Medical Records System
               </p>
             </div>
           </div>
 
           <div className="mb-8 hidden text-center lg:block">
-            <h2 className="text-[1.75rem] font-semibold leading-tight tracking-tight text-on-surface">
+            <h2 className="font-display text-[1.9rem] font-bold leading-tight tracking-[-0.025em] text-on-surface">
               Welcome back
             </h2>
-            <p className="mt-1.5 text-sm text-on-neutral">
+            <p className="mt-1.5 text-sm text-[#4a5f59]">
               Sign in to your healthcare dashboard
             </p>
           </div>
@@ -280,7 +316,7 @@ export default function LoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`${styles.inputField} w-full rounded-xl px-4 py-3 text-[15px] text-on-surface placeholder:text-on-neutral/55`}
+                className={`${styles.inputField} w-full rounded-full px-5 py-3 text-[15px] text-on-surface placeholder:text-[#5c706a]`}
                 placeholder="doctor@hospital.com"
                 required
                 disabled={isLoading}
@@ -297,7 +333,7 @@ export default function LoginPage() {
                 </label>
                 <button
                   type="button"
-                  className="text-xs font-medium text-accent transition-colors hover:text-primary"
+                  className="rounded-full px-1 text-xs font-semibold text-primary transition-colors hover:text-coral-text"
                   onClick={() =>
                     alert(
                       "Contact your system administrator to reset your password."
@@ -313,7 +349,7 @@ export default function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={`${styles.inputField} w-full rounded-xl px-4 py-3 text-[15px] text-on-surface placeholder:text-on-neutral/55`}
+                className={`${styles.inputField} w-full rounded-full px-5 py-3 text-[15px] text-on-surface placeholder:text-[#5c706a]`}
                 placeholder="••••••••"
                 required
                 disabled={isLoading}
@@ -331,9 +367,9 @@ export default function LoginPage() {
                   transition={{ duration: 0.22, ease: EASE_OUT }}
                 >
                   <div
-                    className={`${styles.shake} flex items-center gap-2.5 rounded-xl border border-danger/15 bg-danger-tint px-3.5 py-3 text-sm text-danger-text`}
+                    className={`${styles.shake} flex items-center gap-2.5 rounded-2xl border border-danger/20 bg-danger-tint px-4 py-3 text-sm font-medium text-danger-text`}
                   >
-                    <Shield className="h-4 w-4 flex-shrink-0" />
+                    <Shield className="h-4 w-4 flex-shrink-0" aria-hidden />
                     <span>{error}</span>
                   </div>
                 </motion.div>
@@ -347,7 +383,7 @@ export default function LoginPage() {
               whileHover={isLoading ? undefined : { y: -2 }}
               whileTap={isLoading ? undefined : { scale: 0.985 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              className={`${styles.submitBtn} flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60`}
+              className={`${styles.submitBtn} flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60`}
             >
               {isLoading ? (
                 <>
@@ -356,7 +392,7 @@ export default function LoginPage() {
                 </>
               ) : (
                 <>
-                  <Lock className="h-4 w-4" />
+                  <Lock className="h-4 w-4" aria-hidden />
                   <span>Sign In</span>
                 </>
               )}
@@ -364,22 +400,22 @@ export default function LoginPage() {
           </motion.form>
 
           <div className="my-6 flex items-center gap-3">
-            <div className="h-px flex-1 bg-border" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-on-neutral">
+            <div className="h-px flex-1 bg-on-surface/10" />
+            <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#4a5f59]">
               Secure Connection
             </span>
-            <div className="h-px flex-1 bg-border" />
+            <div className="h-px flex-1 bg-on-surface/10" />
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <div
-              className={`${styles.trustBadge} flex items-center gap-1.5 rounded-full bg-success-tint px-3 py-1.5 text-xs font-medium text-success-text`}
+              className={`${styles.trustBadge} flex items-center gap-1.5 rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-xs font-medium text-success-text backdrop-blur-md`}
             >
-              <CheckCircle2 className="h-3.5 w-3.5" />
+              <CheckCircle2 className="h-3.5 w-3.5" aria-hidden />
               <span>End-to-end encrypted</span>
             </div>
-            <div className="flex items-center gap-1.5 rounded-full bg-accent-tint px-3 py-1.5 text-xs font-medium text-primary">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" />
+            <div className="flex items-center gap-1.5 rounded-full border border-white/70 bg-white/50 px-3 py-1.5 text-xs font-medium text-primary backdrop-blur-md">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden />
               <span>Active</span>
             </div>
           </div>

@@ -42,7 +42,9 @@ export default function PageState({
             role="status"
             className="absolute inset-0 flex flex-col items-center justify-center gap-4"
           >
-            <Loader2 size={28} className="animate-spin text-primary" />
+            <span className="grid h-14 w-14 place-items-center rounded-full border border-white/70 bg-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_26px_-18px_rgba(13,46,36,0.3)] backdrop-blur-[22px]">
+              <Loader2 size={24} className="animate-spin text-primary" aria-hidden />
+            </span>
             <p className="text-sm text-on-neutral">Loading data...</p>
           </motion.div>
         )}
@@ -54,8 +56,8 @@ export default function PageState({
             role="alert"
             className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-danger-tint shadow-card">
-              <AlertCircle size={24} className="text-danger" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-danger-tint shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_26px_-18px_rgba(13,46,36,0.3)] backdrop-blur-[22px]">
+              <AlertCircle size={24} className="text-danger" aria-hidden />
             </div>
             <p className="max-w-md text-center text-sm text-on-neutral">{error}</p>
             {onRetry && (
@@ -63,7 +65,7 @@ export default function PageState({
                 type="button"
                 onClick={onRetry}
                 whileTap={{ scale: 0.97 }}
-                className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_10px_23px_-12px_rgba(10,50,42,0.6)] transition-colors hover:bg-primary/90"
               >
                 Try Again
               </motion.button>
@@ -77,8 +79,8 @@ export default function PageState({
             {...stateMotion}
             className="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8"
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-neutral shadow-card">
-              <Inbox size={24} className="text-on-neutral" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/70 bg-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_10px_26px_-18px_rgba(13,46,36,0.3)] backdrop-blur-[22px]">
+              <Inbox size={24} className="text-on-neutral" aria-hidden />
             </div>
             <p className="text-sm text-on-neutral">{emptyMessage}</p>
           </motion.div>
